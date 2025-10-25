@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_contract_automation_user,sale.contract.automation.user,model_sale_contract_automation,sale.group_sale_salesman,1,1,1,0
+access_sale_contract_automation_manager,sale.contract.automation.manager,model_sale_contract_automation,sale.group_sale_salesman_all_leads,1,1,1,1
+access_sale_contract_automation_viewer,sale.contract.automation.viewer,model_sale_contract_automation,base.group_user,1,0,0,0
+access_contract_template_user,contract.template.user,model_contract_template,sale.group_sale_salesman,1,1,1,0
+access_contract_template_manager,contract.template.manager,model_contract_template,sale.group_sale_salesman_all_leads,1,1,1,1
+access_contract_line_user,contract.line.user,model_contract_line,sale.group_sale_salesman,1,1,1,0
+access_contract_invoice_user,contract.invoice.user,model_contract_invoice,sale.group_sale_salesman,1,1,1,0
+access_contract_renewal_user,contract.renewal.user,model_contract_renewal,sale.group_sale_salesman,1,1,1,0
+access_sale_contract_currency_user,sale.contract.currency.user,model_sale_contract_currency,sale.group_sale_salesman,1,1,1,0
+access_sale_contract_currency_manager,sale.contract.currency.manager,model_sale_contract_currency,sale.group_sale_salesman_all_leads,1,1,1,1
+access_sale_contract_currency_viewer,sale.contract.currency.viewer,model_sale_contract_currency,base.group_user,1,0,0,0

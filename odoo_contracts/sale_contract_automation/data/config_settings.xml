@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista de configuración del módulo -->
+        <record id="view_contract_config_settings" model="res.config.settings">
+            <field name="name">Configuración de Automatización de Contratos</field>
+            <field name="model">contract.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app string="Automatización de Contratos" name="sale_contract_automation">
+                        <group string="Configuración General">
+                            <field name="auto_invoice_contract"/>
+                            <field name="auto_renew_contract"/>
+                            <field name="renewal_notice_days"/>
+                            <field name="default_invoice_day"/>
+                        </group>
+                        <group string="Notificaciones">
+                            <field name="send_renewal_notifications"/>
+                            <field name="send_invoice_notifications"/>
+                            <field name="notification_template_id"/>
+                        </group>
+                        <group string="Configuración de Facturación">
+                            <field name="default_payment_terms"/>
+                            <field name="auto_validate_invoices"/>
+                            <field name="invoice_email_template"/>
+                        </group>
+                        <group string="Integraciones">
+                            <field name="enable_portal_access"/>
+                            <field name="enable_api_access"/>
+                            <field name="api_timeout"/>
+                        </group>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Acción para la configuración -->
+        <record id="action_contract_config_settings" model="ir.actions.act_window">
+            <field name="name">Configuración de Automatización</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">contract.config.settings</field>
+            <field name="view_id" ref="view_contract_config_settings"/>
+            <field name="target">inline</field>
+            <field name="context">{'module': 'sale_contract_automation'}</field>
+        </record>
+    </data>
+</odoo>

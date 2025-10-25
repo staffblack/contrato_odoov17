@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Grupos de usuario específicos del módulo -->
+        <record id="group_contract_automation_user" model="res.groups">
+            <field name="name">Usuario Automatización Contratos</field>
+            <field name="category_id" ref="base.module_category_sales"/>
+            <field name="comment">Puede gestionar contratos automatizados básicos</field>
+            <field name="implied_ids" eval="[(4, ref('sale.group_sale_salesman'))]"/>
+        </record>
+
+        <record id="group_contract_automation_manager" model="res.groups">
+            <field name="name">Manager Automatización Contratos</field>
+            <field name="category_id" ref="base.module_category_sales"/>
+            <field name="comment">Puede gestionar todos los aspectos de contratos automatizados</field>
+            <field name="implied_ids" eval="[(4, ref('sale.group_sale_salesman_all_leads'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <record id="group_contract_automation_admin" model="res.groups">
+            <field name="name">Admin Automatización Contratos</field>
+            <field name="category_id" ref="base.module_category_sales"/>
+            <field name="comment">Administrador completo del módulo</field>
+            <field name="implied_ids" eval="[(4, ref('group_contract_automation_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <!-- Categoría de menú específica del módulo -->
+        <record id="module_contract_automation_category" model="ir.module.category">
+            <field name="name">Automatización Contratos</field>
+            <field name="description">Gestión de contratos automatizados</field>
+            <field name="sequence">4</field>
+        </record>
+
+        <!-- Reglas de acceso por empresa -->
+        <record id="rule_contract_automation_company" model="ir.rule">
+            <field name="name">Contratos por empresa</field>
+            <field name="model_id" ref="model_sale_contract_automation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_contract_automation_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_contract_template_company" model="ir.rule">
+            <field name="name">Plantillas por empresa</field>
+            <field name="model_id" ref="model_contract_template"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_contract_automation_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

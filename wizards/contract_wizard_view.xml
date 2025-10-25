@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista formulario del wizard -->
+        <record id="view_contract_wizard_form" model="ir.ui.view">
+            <field name="name">contract.wizard.form</field>
+            <field name="model">contract.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Generador de Contratos Word">
+                    <header>
+                        <button name="generate_contract_docx" string="Generar Documento Word" 
+                                type="object" class="btn-primary" icon="fa-file-word-o"/>
+                        <button name="%(report_base.contract_wizard_action)d" string="Vista Previa PDF" 
+                                type="action" class="btn-secondary" icon="fa-eye"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="numero_contrato" readonly="1"/>
+                            </h1>
+                            <h3>Generador de Contratos de Prestación de Servicios</h3>
+                        </div>
+
+                        <notebook>
+                            <!-- Página 1: Datos del Contratante -->
+                            <page string="Datos del Contratante" name="contratante">
+                                <group>
+                                    <group>
+                                        <field name="contratante_name" required="1"/>
+                                        <field name="contratante_ci" required="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="fecha_inicio" required="1"/>
+                                        <field name="fecha_fin" required="1"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Información Adicional">
+                                    <field name="objeto_contrato" 
+                                           placeholder="Describa el objeto del contrato..."
+                                           style="min-height: 100px;"/>
+                                </group>
+                            </page>
+
+                            <!-- Página 2: Servicios Contratados -->
+                            <page string="Servicios Contratados" name="servicios">
+                                <group>
+                                    <field name="servicios_contratados" 
+                                           placeholder="Describa detalladamente los servicios contratados..."
+                                           style="min-height: 200px;"/>
+                                </group>
+                                
+                                <group string="Especificaciones Técnicas" name="especificaciones">
+                                    <field name="especificaciones" 
+                                           placeholder="Agregue especificaciones técnicas adicionales..."
+                                           style="min-height: 150px;"/>
+                                </group>
+                            </page>
+
+                            <!-- Página 3: Información Financiera -->
+                            <page string="Información Financiera" name="financiera">
+                                <group>
+                                    <group>
+                                        <field name="honorarios_total" required="1"/>
+                                        <field name="anticipo" required="1"/>
+                                        <field name="pago_final" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <div class="alert alert-info" role="alert">
+                                            <h4>Desglose de Pagos</h4>
+                                            <p><strong>Total:</strong> $<field name="honorarios_total" readonly="1"/></p>
+                                            <p><strong>Anticipo (50%):</strong> $<field name="anticipo" readonly="1"/></p>
+                                            <p><strong>Saldo Pendiente:</strong> $<field name="pago_final" readonly="1"/></p>
+                                        </div>
+                                    </group>
+                                </group>
+
+                                <group>
+                                    <div class="alert alert-warning" role="alert">
+                                        <h5>Información Bancaria del Contratado</h5>
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>Banco</th>
+                                                    <th>Número de Cuenta</th>
+                                                    <th>Titular</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Produbanco</td>
+                                                    <td>12040658711</td>
+                                                    <td rowspan="5">CENTRO DE AYUDA ACADEMICA PROFESIONAL<br/>CI: 1793202299001</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Del Pichincha</td>
+                                                    <td>2209241716</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Del Pacífico</td>
+                                                    <td>1063847717</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Del Austro</td>
+                                                    <td>0617584441</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>De Guayaquil</td>
+                                                    <td>33530981</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><strong>Email para confirmación:</strong> ayudaacademicapersonalizada@gmail.com</p>
+                                    </div>
+                                </group>
+                            </page>
+
+                            <!-- Página 4: Vista Previa -->
+                            <page string="Vista Previa" name="preview">
+                                <div class="alert alert-success">
+                                    <h4>Documento Listo para Generar</h4>
+                                    <p>Haga clic en "Generar Documento Word" para crear el contrato con todos los datos ingresados.</p>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Datos del Contrato:</h5>
+                                        <ul>
+                                            <li><strong>Número:</strong> <field name="numero_contrato"/></li>
+                                            <li><strong>Contratante:</strong> <field name="contratante_name"/></li>
+                                            <li><strong>Cédula:</strong> <field name="contratante_ci"/></li>
+                                            <li><strong>Honorarios:</strong> $<field name="honorarios_total"/></li>
+                                            <li><strong>Fecha Inicio:</strong> <field name="fecha_inicio"/></li>
+                                            <li><strong>Fecha Fin:</strong> <field name="fecha_fin"/></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Estado del Documento:</h5>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-success" role="progressbar" style="width: 100%">
+                                                Listo para generar
+                                            </div>
+                                        </div>
+                                        <br/>
+                                        <button name="generate_contract_docx" string="Generar y Descargar Word" 
+                                                type="object" class="btn btn-lg btn-primary btn-block" 
+                                                icon="fa-download"/>
+                                    </div>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista acción para abrir el wizard -->
+        <record id="action_contract_wizard" model="ir.actions.act_window">
+            <field name="name">Generador de Contratos Word</field>
+            <field name="res_model">contract.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="view_id" ref="view_contract_wizard_form"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Cree un nuevo contrato de prestación de servicios
+                </p>
+                <p>
+                    Complete los datos del contratante, servicios contratados e información financiera para generar automáticamente un documento Word con el contrato completo.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menú para acceder al generador de contratos -->
+        <menuitem id="menu_contract_wizard" 
+                  name="Generador de Contratos" 
+                  parent="contract.menu_contracts" 
+                  action="action_contract_wizard" 
+                  sequence="10"/>
+
+        <!-- Acción para acceder desde el dashboard -->
+        <record id="action_contract_wizard_dashboard" model="ir.actions.act_window">
+            <field name="name">Nuevo Contrato</field>
+            <field name="res_model">contract.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="view_id" ref="view_contract_wizard_form"/>
+            <field name="binding_view_types">form</field>
+        </record>
+
+        <!-- Agregar botón al menú principal de contratos -->
+        <record id="contract_contract_action_form" model="ir.actions.act_window">
+            <field name="name">Contratos</field>
+            <field name="res_model">contract.contract</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_my_contracts': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Cree su primer contrato de prestación de servicios
+                </p>
+                <p>
+                    Los contratos de prestación de servicios definen las obligaciones de ambas partes y los términos de pago.
+                </p>
+            </field>
+        </record>
+
+        <!-- Widget personalizado para mostrar preview del contrato -->
+        <template id="contract_preview_template" inherit_id="web.assets_backend" name="Contract Preview Assets">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" type="text/css" href="/contract_word/static/src/css/contract_preview.css"/>
+                <script type="text/javascript" src="/contract_word/static/src/js/contract_word.js"></script>
+            </xpath>
+        </template>
+
+        <!-- Configuración de secuencia para números de contrato -->
+        <record id="seq_contract_wizard" model="ir.sequence">
+            <field name="name">Contract Wizard</field>
+            <field name="code">contract.wizard</field>
+            <field name="prefix">%(year)s-%(month)s-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Datos de demostración para contratos automáticos -->
+        <record id="demo_contract_automation_1" model="sale.contract.automation">
+            <field name="name">Contrato Demo - Servicio Básico</field>
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="date_start">2024-01-01</field>
+            <field name="date_end">2024-12-31</field>
+            <field name="amount">150.00</field>
+            <field name="invoice_frequency">monthly</field>
+            <field name="auto_invoice">True</field>
+            <field name="state">active</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_contract_automation_2" model="sale.contract.automation">
+            <field name="name">Contrato Demo - Servicio Premium</field>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="date_start">2024-01-01</field>
+            <field name="date_end">2024-06-30</field>
+            <field name="amount">500.00</field>
+            <field name="invoice_frequency">quarterly</field>
+            <field name="auto_invoice">True</field>
+            <field name="state">active</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_contract_template_demo" model="contract.template">
+            <field name="name">Contrato Demo</field>
+            <field name="code">DEMO</field>
+            <field name="description">Plantilla de demostración para el módulo</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="currency_id" ref="base.EUR"/>
+            <field name="payment_terms">NET30</field>
+            <field name="invoice_frequency">monthly</field>
+            <field name="auto_invoice">True</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

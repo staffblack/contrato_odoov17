@@ -1,0 +1,7 @@
+# Dependencias del módulo Generador de Contratos Word
+
+# Dependencias principales
+odoo>=15.0
+python-docx>=0.8.11
+
+# Dependencias opcionales para funcionalidad extendida

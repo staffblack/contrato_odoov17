@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contract_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page contract-report">
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <h2 class="contract-title">
+                                <strong>CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES</strong>
+                                <span t-esc="doc.name"/>
+                            </h2>
+                        </div>
+
+                        <!-- Introduction -->
+                        <div class="mb-4">
+                            <p class="text-justify">
+                                Conste por el presente instrumento, el Contrato de Prestación de Servicios Profesionales, 
+                                que se celebra a tenor de las siguientes cláusulas:
+                            </p>
+                        </div>
+
+                        <!-- First Clause: Parties -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>PRIMERA: COMPARECIENTES.</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    De una parte, <strong><span t-esc="doc.company_rep_name"/></strong>, 
+                                    con Cédula de Identidad No. <strong><span t-esc="doc.company_id_card"/></strong>, 
+                                    a nombre y representación del <strong><span t-esc="doc.company_partner_id.name"/></strong>, 
+                                    con número del Registro Único de Contribuyente, RUC 
+                                    <strong><span t-esc="doc.company_ruc"/></strong> 
+                                    <t t-if="doc.company_sri">
+                                        y autorización del Servicio de Rentas Internas, SRI <strong><span t-esc="doc.company_sri"/></strong>
+                                    </t>
+                                    en su calidad de <strong><span t-esc="doc.company_position"/></strong>, 
+                                    quien por sus propios y personales derechos en adelante se denominará 
+                                    <strong>"EL CONTRATADO"</strong>
+                                </p>
+                                
+                                <p class="text-justify mt-3">
+                                    De otra parte, el/la Sr./Sra. <strong><span t-esc="doc.client_name"/></strong> 
+                                    con Cédula de Identidad No <strong><span t-esc="doc.client_id_card"/></strong>, 
+                                    respectivamente, quien por sus propios y personales derechos 
+                                    en lo adelante se denominará <strong>"EL CONTRATANTE"</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Second Clause: Background -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>SEGUNDA: ANTECEDENTES.</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    EL CONTRATANTE necesita los servicios de un profesional en el área de 
+                                    <strong><span t-esc="doc.service_area"/></strong> o afín en libre ejercicio 
+                                    y con los conocimientos necesarios para dar cumplimiento al objeto del presente contrato.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Third Clause: Contract Object -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>TERCERA: OBJETO DEL CONTRATO.</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    Con estos antecedentes y en virtud del presente instrumento, EL CONTRATANTE, 
+                                    conviene los Servicios Profesionales de EL CONTRATADO para que realice 
+                                    la Asesoría correspondiente al tema <strong><span t-esc="doc.service_object"/></strong>
+                                </p>
+                                
+                                <p class="text-justify mt-3">
+                                    Los Servicios Profesionales contratados comprenden la Asesoría en:
+                                </p>
+                                <div class="service-details mt-2">
+                                    <p class="text-justify">
+                                        <strong><span t-esc="doc.service_details"/></strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Specifications -->
+                        <t t-if="doc.specifications">
+                            <div class="clause mb-4">
+                                <h3 class="clause-title"><strong>ANEXO 1: ESPECIFICACIONES TÉCNICAS</strong></h3>
+                                <div class="clause-content">
+                                    <p class="text-justify">
+                                        <strong>La asesoría incluye:</strong>
+                                    </p>
+                                    <div class="specifications mt-2">
+                                        <p class="text-justify">
+                                            <span t-esc="doc.specifications"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Fifth Clause: Price and Payment -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title">
+                                <strong>QUINTA: PRECIO Y FORMA DE PAGO DEL SERVICIO.</strong>
+                            </h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    <strong>EL CONTRATANTE</strong> pagará a <strong>EL CONTRATADO</strong>, 
+                                    por concepto de HONORARIOS la suma de 
+                                    <strong><span t-esc="doc.amount_words"/> dólares</strong> 
+                                    con 00/100 de los estados unidos de América 
+                                    <strong>(USD $ <span t-esc="format_currency(doc.total_amount, doc.currency_id.name)"/>)</strong> 
+                                    desglosados de la siguiente manera:
+                                </p>
+                                
+                                <!-- Payment Schedule Table -->
+                                <div class="payment-schedule mt-3">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr class="text-center">
+                                                <th colspan="3" class="bg-light"><strong>CRONOGRAMA DE PAGOS</strong></th>
+                                            </tr>
+                                            <tr class="bg-light">
+                                                <th>Descripción</th>
+                                                <th>Fecha Vencimiento</th>
+                                                <th>Monto</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="doc.payment_schedule_ids" t-as="payment">
+                                                <tr>
+                                                    <td><span t-esc="payment.description"/></td>
+                                                    <td class="text-center"><span t-esc="format_date(payment.due_date)"/></td>
+                                                    <td class="text-right">USD $ <span t-esc="format_currency(payment.amount, payment.currency_id.name)"/></td>
+                                                </tr>
+                                            </t>
+                                            <tr class="table-light">
+                                                <td colspan="2" class="text-right"><strong>TOTAL:</strong></td>
+                                                <td class="text-right"><strong>USD $ <span t-esc="format_currency(doc.total_amount, doc.currency_id.name)"/></strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <p class="text-justify mt-3">
+                                    <strong>EL CONTRATADO</strong> no comenzará la prestación de los Servicios Profesionales 
+                                    contratados hasta tanto no se realice el pago del valor pactado como anticipo.
+                                </p>
+                                
+                                <p class="text-justify mt-2">
+                                    <strong>EL CONTRATANTE</strong> podrá realizar el pago en efectivo, tarjeta, 
+                                    depósito o transferencia bancaria a las cuentas y números entregados y 
+                                    <strong>son propiedad DE EL CONTRATADO</strong> al momento de la firma del presente contrato.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bank Accounts -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>CUENTAS BANCARIAS</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    <strong>EL CONTRATANTE</strong> deberá realizar el deposito o transferencia a las siguientes cuentas:
+                                </p>
+                                <div class="bank-accounts mt-3">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr class="bg-light">
+                                                <th>Banco</th>
+                                                <th>Número de Cuenta</th>
+                                                <th>Tipo</th>
+                                                <th>Nombre del Titular</th>
+                                                <th>Cédula</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="doc.bank_account_ids" t-as="bank">
+                                                <tr>
+                                                    <td><span t-esc="bank.bank_name"/></td>
+                                                    <td><span t-esc="bank.account_number"/></td>
+                                                    <td><span t-esc="dict(bank._fields['account_type'].selection)[bank.account_type]"/></td>
+                                                    <td><span t-esc="bank.account_holder_name"/></td>
+                                                    <td><span t-esc="bank.account_holder_id"/></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Eighth Clause: Execution Time -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>OCTAVA: TIEMPO DE EJECUCIÓN DE LOS SERVICIOS.</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    Los Servicios Profesionales se ejecutarán teniendo como fecha máxima 
+                                    hasta el <strong><span t-esc="format_date(doc.end_date)"/></strong>
+                                </p>
+                                
+                                <p class="text-justify mt-2">
+                                    <strong>EL CONTRATADO</strong> realizará las correcciones respecto al servicio prestado 
+                                    en un plazo de hasta 8 días laborables luego de presentadas por <strong>EL CONTRATANTE</strong>, 
+                                    la garantía respecto a las correcciones serán cubiertas previa capacitación recibida 
+                                    siempre que estas no impliquen la modificación del Esquema Capitular y del Tema previamente 
+                                    aprobado y sean entregadas en un plazo máximo de hasta 
+                                    (<strong><span t-esc="doc.corrections_period"/> días calendario</strong>) 
+                                    luego de prestado el Servicio Profesional.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Confidentiality -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>SÉPTIMA: CONFIDENCIALIDAD.</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    <span t-esc="doc.confidentiality_clause"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Jurisdiction -->
+                        <div class="clause mb-4">
+                            <h3 class="clause-title"><strong>DECIMA: JURISDICCIÓN.</strong></h3>
+                            <div class="clause-content">
+                                <p class="text-justify">
+                                    <span t-esc="doc.jurisdiction_clause"/>
+                                </p>
+                                
+                                <ul class="mt-3">
+                                    <li>Los árbitros serán seleccionados conforme lo establecido en la Ley de Arbitraje y Mediación.</li>
+                                    <li>Las partes renuncian a la jurisdicción ordinaria, se obligan a acatar el laudo que expida el Tribunal Arbitral y se compromete a no interponer ningún tipo de recurso en contra del laudo arbitral</li>
+                                    <li>Para la ejecución de las medidas cautelares el Tribunal Arbitral está facultado para solicitar de los funcionarios públicos, judiciales, policiales y administrativos su cumplimiento, sin que sea necesario recurrir a juez ordinario alguno.</li>
+                                    <li>El Tribunal Arbitral está integrado por tres árbitros.</li>
+                                    <li>El procedimiento arbitral será confidencial.</li>
+                                    <li>El lugar de arbitraje será las instalaciones del Centro de Arbitraje y Mediación de la Cámara de Comercio de Quito.</li>
+                                </ul>
+                                
+                                <p class="text-justify mt-3">
+                                    Ambas partes aceptan la vigencia y validez del presente convenio por contener 
+                                    estipulaciones hechas en sus mutuos beneficios e intereses; en buena fe de que 
+                                    se cumplirán cada una de las cláusulas contenidas en él.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Signatures -->
+                        <div class="signatures mt-5">
+                            <div class="row">
+                                <div class="col-6 text-center">
+                                    <div class="signature-line">
+                                        <br/><br/>
+                                        <hr style="border: 1px solid #000; width: 80%; margin: 0 auto;"/>
+                                        <p class="mt-2">
+                                            <strong><span t-esc="doc.company_rep_name"/></strong><br/>
+                                            EL CONTRATADO<br/>
+                                            CI: <span t-esc="doc.company_id_card"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <div class="signature-line">
+                                        <br/><br/>
+                                        <hr style="border: 1px solid #000; width: 80%; margin: 0 auto;"/>
+                                        <p class="mt-2">
+                                            <strong><span t-esc="doc.client_name"/></strong><br/>
+                                            EL CONTRATANTE<br/>
+                                            CI: <span t-esc="doc.client_id_card"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <p class="text-muted">
+                                    Para constancia de lo cual, se firma el presente Contrato de Prestación de Servicios Profesionales, 
+                                    en la ciudad de Quito, el <strong><span t-esc="format_date(doc.contract_date)"/></strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Observations -->
+                        <t t-if="doc.observations">
+                            <div class="clause mt-4">
+                                <h3 class="clause-title"><strong>OBSERVACIONES:</strong></h3>
+                                <div class="clause-content">
+                                    <p class="text-justify">
+                                        <span t-esc="doc.observations"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- CSS Styles -->
+                    <style>
+                        .contract-report {
+                            font-family: 'Times New Roman', serif;
+                            font-size: 12pt;
+                            line-height: 1.5;
+                            color: #000;
+                        }
+                        
+                        .contract-title {
+                            font-size: 14pt;
+                            font-weight: bold;
+                            text-align: center;
+                            margin-bottom: 20px;
+                            text-transform: uppercase;
+                        }
+                        
+                        .clause {
+                            margin-bottom: 20px;
+                        }
+                        
+                        .clause-title {
+                            font-size: 11pt;
+                            font-weight: bold;
+                            margin-bottom: 10px;
+                            color: #000;
+                        }
+                        
+                        .clause-content {
+                            text-align: justify;
+                            font-size: 11pt;
+                        }
+                        
+                        .service-details, .specifications {
+                            background-color: #f8f9fa;
+                            padding: 10px;
+                            border-left: 4px solid #007bff;
+                            margin: 10px 0;
+                        }
+                        
+                        .payment-schedule, .bank-accounts {
+                            margin: 15px 0;
+                        }
+                        
+                        .table {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        
+                        .table th, .table td {
+                            border: 1px solid #000;
+                            padding: 8px;
+                            font-size: 10pt;
+                        }
+                        
+                        .table th {
+                            background-color: #e9ecef;
+                            font-weight: bold;
+                        }
+                        
+                        .bg-light {
+                            background-color: #f8f9fa !important;
+                        }
+                        
+                        .signature-line {
+                            margin-top: 40px;
+                        }
+                        
+                        .text-justify {
+                            text-align: justify;
+                        }
+                        
+                        .text-center {
+                            text-align: center;
+                        }
+                        
+                        .text-right {
+                            text-align: right;
+                        }
+                        
+                        .mt-2 { margin-top: 0.5rem; }
+                        .mt-3 { margin-top: 1rem; }
+                        .mt-4 { margin-top: 1.5rem; }
+                        .mt-5 { margin-top: 3rem; }
+                        .mb-4 { margin-bottom: 1.5rem; }
+                        
+                        .row {
+                            display: flex;
+                            flex-wrap: wrap;
+                        }
+                        
+                        .col-6 {
+                            flex: 0 0 50%;
+                            max-width: 50%;
+                        }
+                        
+                        ul {
+                            margin: 10px 0;
+                            padding-left: 20px;
+                        }
+                        
+                        li {
+                            margin-bottom: 5px;
+                        }
+                    </style>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

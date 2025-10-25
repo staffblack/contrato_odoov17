@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Ejemplo de contrato generado para demostración -->
+        <record id="contract_demo_1" model="contract.wizard">
+            <field name="contratante_name">CHAVEZ LLANOS ANSHELA BRIGITTE</field>
+            <field name="contratante_ci">2350326282</field>
+            <field name="numero_contrato">CONT-000001</field>
+            <field name="objeto_contrato">Asesoría en el desarrollo de un artículo académico con extensión de 15 a 20 páginas con normas APA 7ª edición sobre "La atención primaria como factor clave en la salud materno-infantil"</field>
+            <field name="servicios_contratados">ASESORÍA EN EL DESARROLLO DE UN ARTÍCULO CON UNA EXTENSIÓN DE 15 A 20 PÁGINAS CON NORMAS APA 7 EDICIÓN Y DE ACUERDO AL MANUAL DE LA UNIVERSIDAD O LA REVISTA, TRABAJO CON MENOS DEL 8% DE PLAGIO, INCLUYE CAPACITACIÓN DEL MISMO, SE REALIZARÁ EL PROCESO DE LA PUBLICACIÓN MÁS NO EL PAGO QUE SE DEBE REALIZAR PARA PUBLICARLO
+
+CORRECCIONES (CONFORME AL ANEXO)
+CAPACITACIÓN PREVIA LECTURA</field>
+            <field name="honorarios_total">275.00</field>
+            <field name="anticipo">137.50</field>
+            <field name="pago_final">137.50</field>
+            <field name="fecha_inicio">2025-10-26</field>
+            <field name="fecha_fin">2025-11-25</field>
+            <field name="especificaciones">La asesoría incluye:
+- Las correcciones hasta la aprobación del tutor del artículo con un máximo de 1 mes a partir de la entrega del último capítulo
+- 4 horas de capacitación total del artículo, horas que serán distribuidas por cada capítulo a convenir previo acuerdo entre el cliente y la empresa
+- Chequeo en el contenido de 5 páginas máximo por capítulo, con un total de hojas del documento de 100 páginas si este fuera contratado
+- Incluye chequeo de 10 diapositivas (solo si se contrató el artículo completo)
+- Capacitación previo chequeo y aprobación por parte del Administrador y Asesor, que pruebe que el cliente leyó el documento
+- Se trabajará en base al formato entregado por el cliente, si se cambia este formato, se generará un valor adicional que debe cancelar el cliente
+- La fecha de terminación de la asesoría del documento es según contrato
+- El contenido de la asesoría comprende: ASESORÍA EN EL DESARROLLO DE UN ARTÍCULO CON UNA EXTENSIÓN DE 15 A 20 PÁGINAS CON NORMAS APA 7 EDICIÓN Y DE ACUERDO AL MANUAL DE LA UNIVERSIDAD O LA REVISTA, TRABAJO CON MENOS DEL 8% DE PLAGIO, INCLUYE CAPACITACIÓN DEL MISMO, SE REALIZARÁ EL PROCESO DE LA PUBLICACIÓN MÁS NO EL PAGO QUE SE DEBE REALIZAR PARA PUBLICARLO
+- La revisión de los contenidos se hará en formato digital, la empresa no imprime documentos
+- Una vez coordinadas las horas de capacitación, y si el cliente no asiste, se asumirá como capacitaciones dadas
+- Se sugiere que la capacitación sea por capítulo
+- La estructura inicial del documento acordada entre el cliente y la empresa no puede ser cambiada, en el caso de hacerlo, tiene costo adicional
+- El formato del documento digital es en Microsoft WORD, versión 2010
+- El Cliente hace las veces de Tutor, es decir debe chequear que el documento este conforme a la estructura, formatos y lo solicitado por el tutor de la Institución donde estudia
+- El cliente se compromete a trabajar en equipo, trabajando al menos un 20% en el estudio y análisis constante del documento y sus avances
+- La Empresa no certifica el Abstract del documento
+- Se trabajaría con bibliotecas o bases de datos pagadas siempre y cuando el cliente nos facilite el acceso de usuario y contraseña
+
+Nota: SE TRABAJARÁ CON BIBLIOGRAFÍA ACTUALIZADA DE LOS ÚLTIMOS 5 AÑOS CON FUENTES CONFIABLES Y DE LIBRE ACCESO
+
+REUNIONES MEDIANTE ZOOM
+AVANCES SEMANALES Y CON PREVIA COORDINACIÓN
+SE ASUME EL PROCESO DE LA PUBLICACIÓN Y CORRECCIONES, EL PAGO DE LA MISMA PUBLICACIÓN CORRE POR CUENTA DEL CLIENTE</field>
+        </record>
+
+        <!-- Segundo ejemplo de contrato -->
+        <record id="contract_demo_2" model="contract.wizard">
+            <field name="contratante_name">GARCÍA MENDOZA CARLOS ALBERTO</field>
+            <field name="contratante_ci">1709845216</field>
+            <field name="numero_contrato">CONT-000002</field>
+            <field name="objeto_contrato">Asesoría para el desarrollo de una tesis de grado en Ingeniería en Sistemas con enfoque en inteligencia artificial aplicada a la educación</field>
+            <field name="servicios_contratados">ASESORÍA COMPLETA PARA TESIS DE GRADO CON EXTENSIÓN DE 120 A 150 PÁGINAS CON NORMAS APA 7ª EDICIÓN
+
+CAPÍTULOS INCLUIDOS:
+- Capítulo I: Planteamiento del Problema
+- Capítulo II: Marco Teórico
+- Capítulo III: Metodología
+- Capítulo IV: Análisis y Resultados
+- Capítulo V: Conclusiones y Recomendaciones
+
+SERVICIOS ADICIONALES:
+- Correcciones hasta la aprobación del tutor
+- Capacitación previa lectura (6 horas)
+- Revisión de plagio (< 10%)
+- Apoyo en defensas orales
+- Formato según manual universitario</field>
+            <field name="honorarios_total">850.00</field>
+            <field name="anticipo">425.00</field>
+            <field name="pago_final">425.00</field>
+            <field name="fecha_inicio">2025-10-15</field>
+            <field name="fecha_fin">2025-12-15</field>
+            <field name="especificaciones">TESIS DE GRADO COMPLETA - INGENIERÍA EN SISTEMAS
+
+CONTENIDO:
+- Desarrollo completo de tesis con 120-150 páginas
+- Uso de metodologías de investigación cuantitativas y cualitativas
+- Implementación de sistema de inteligencia artificial
+- Testing y validación del sistema propuesto
+- Análisis estadístico de resultados
+
+CAPACITACIONES:
+- 6 horas de capacitación distribuidas por capítulos
+- Capacitación en herramientas de desarrollo
+- Preparación para defensa oral
+- Manejo de bases de datos académicas
+
+ESPECIFICACIONES TÉCNICAS:
+- Formato Microsoft Word 2019
+- Normas APA 7ª edición
+- Bibliografía actualizada (últimos 5 años)
+- Revisión de plagio con Turnitin
+- Soporte técnico durante 3 meses
+
+CRONOGRAMA:
+- Entrega por capítulos cada 15 días
+- Revisiones cada 7 días laborables
+- Capacitación al final de cada capítulo
+- Defensa simulada antes de la presentación oficial</field>
+        </record>
+
+        <!-- Tercer ejemplo de contrato -->
+        <record id="contract_demo_3" model="contract.wizard">
+            <field name="contratante_name">TORRES SILLO VALERIA ESTEFANIA</field>
+            <field name="contratante_ci">1725638947</field>
+            <field name="numero_contrato">CONT-000003</field>
+            <field name="objeto_contrato">Desarrollo de artículo científico para revista indexada sobre "Metodologías ágiles en la gestión de proyectos educativos"</field>
+            <field name="servicios_contratados">ARTÍCULO CIENTÍFICO PARA REVISTA INDEXADA
+
+ESPECIFICACIONES:
+- Extensión: 8,000-10,000 palabras (15-20 páginas)
+- Normas APA 7ª edición
+- Revisión por pares (peer review)
+- Índice de Similitud < 15%
+- Formato según guidelines de la revista
+- Abstract en inglés y español
+- Keywords optimizadas para SEO académico
+
+PROCESO DE PUBLICACIÓN:
+- Redacción completa del artículo
+- Correcciones hasta aceptación
+- Preparación para envío a revista
+- Acompañamiento en proceso editorial
+- NO incluye fees de publicación</field>
+            <field name="honorarios_total">450.00</field>
+            <field name="anticipo">225.00</field>
+            <field name="pago_final">225.00</field>
+            <field name="fecha_inicio">2025-10-20</field>
+            <field name="fecha_fin">2025-11-20</field>
+            <field name="especificaciones">ARTÍCULO CIENTÍFICO - METODOLOGÍAS ÁGILES EN EDUCACIÓN
+
+ALCANCE:
+- Investigación bibliográfica exhaustiva
+- Análisis de casos de estudio
+- Propuesta de marco conceptual
+- Validación con expertos
+- Conclusiones y recomendaciones
+
+REQUISITOS DE CALIDAD:
+- Fuentes académicas de alta calidad
+- Metodología de investigación clara
+- Resultados basados en evidencia
+- Contribución al conocimiento científico
+- Potencial de citación alto
+
+DELIVERABLES:
+- Borrador inicial (2 semanas)
+- Revisión 1 (1 semana)
+- Borrador final (1 semana)
+- Versión para revista (1 semana)
+- Capacitación sobre proceso editorial (2 horas)
+
+SOPORTE POST-GENERACIÓN:
+- Acompañamiento en correcciones de revisores
+- Consultas durante 6 meses
+- Actualización de referencias si es necesario
+- Preparación para conferencias académicas</field>
+        </record>
+
+    </data>
+</odoo>

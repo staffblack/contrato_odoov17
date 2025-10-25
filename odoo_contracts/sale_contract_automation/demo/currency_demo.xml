@@ -1,0 +1,126 @@
+<!-- -*- coding: utf-8 -*-
+Datos de demostración para el módulo de gestión de monedas
+Ejemplos de cálculos de moneda y conversiones automáticas
+-->
+
+<odoo>
+    <!-- Datos de ejemplo para cálculos de moneda -->
+    <data noupdate="1">
+        
+        <!-- Ejemplo 1: Conversión USD a MXN -->
+        <record id="demo_currency_calc_mxn" model="sale.contract.currency">
+            <field name="name">Contrato Global - Conversión USD/MXN</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_1"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.MXN"/>
+            <field name="amount_usd">50000.00</field>
+            <field name="exchange_rate">17.50</field>
+            <field name="exchange_rate_date" eval="(datetime.now() - timedelta(days=1)).date()"/>
+            <field name="payment_stage_1_percent">50.0</field>
+            <field name="payment_stage_2_percent">50.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+        <!-- Ejemplo 2: Conversión USD a EUR -->
+        <record id="demo_currency_calc_eur" model="sale.contract.currency">
+            <field name="name">Contrato Internacional - Conversión USD/EUR</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_2"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.EUR"/>
+            <field name="amount_usd">75000.00</field>
+            <field name="exchange_rate">0.85</field>
+            <field name="exchange_rate_date" eval="datetime.now().date()"/>
+            <field name="payment_stage_1_percent">30.0</field>
+            <field name="payment_stage_2_percent">70.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+        <!-- Ejemplo 3: Conversión USD a COP -->
+        <record id="demo_currency_calc_cop" model="sale.contract.currency">
+            <field name="name">Contrato Regional - Conversión USD/COP</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_3"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.COP"/>
+            <field name="amount_usd">25000.00</field>
+            <field name="exchange_rate">4800.00</field>
+            <field name="exchange_rate_date" eval="(datetime.now() - timedelta(days=2)).date()"/>
+            <field name="payment_stage_1_percent">60.0</field>
+            <field name="payment_stage_2_percent">40.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+        <!-- Ejemplo 4: Conversión USD a ARS -->
+        <record id="demo_currency_calc_ars" model="sale.contract.currency">
+            <field name="name">Contrato Sudamericano - Conversión USD/ARS</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_1"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.ARS"/>
+            <field name="amount_usd">100000.00</field>
+            <field name="exchange_rate">350.25</field>
+            <field name="exchange_rate_date" eval="datetime.now().date()"/>
+            <field name="payment_stage_1_percent">40.0</field>
+            <field name="payment_stage_2_percent">60.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+        <!-- Ejemplo 5: Contrato con cálculo personalizado -->
+        <record id="demo_currency_calc_custom" model="sale.contract.currency">
+            <field name="name">Contrato Premium - Cálculo Personalizado</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_2"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.CAD"/>
+            <field name="amount_usd">150000.00</field>
+            <field name="exchange_rate">1.35</field>
+            <field name="exchange_rate_date" eval="(datetime.now() - timedelta(days=1)).date()"/>
+            <field name="payment_stage_1_percent">25.0</field>
+            <field name="payment_stage_2_percent">75.0</field>
+            <field name="is_auto_converted">False</field>
+        </record>
+
+    </data>
+
+    <!-- Plantillas de cálculo de moneda -->
+    <data noupdate="1">
+        
+        <!-- Plantilla para contratos estándar (50/50) -->
+        <record id="demo_currency_template_standard" model="sale.contract.currency">
+            <field name="name">Plantilla: Pago Estándar 50/50</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_3"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.PEN"/>
+            <field name="amount_usd">1.00</field>
+            <field name="exchange_rate">3.70</field>
+            <field name="payment_stage_1_percent">50.0</field>
+            <field name="payment_stage_2_percent">50.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+        <!-- Plantilla para contratos premium (30/70) -->
+        <record id="demo_currency_template_premium" model="sale.contract.currency">
+            <field name="name">Plantilla: Pago Premium 30/70</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_1"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.CLF"/>
+            <field name="amount_usd">1.00</field>
+            <field name="exchange_rate">850.00</field>
+            <field name="payment_stage_1_percent">30.0</field>
+            <field name="payment_stage_2_percent">70.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+        <!-- Plantilla para contratos express (75/25) -->
+        <record id="demo_currency_template_express" model="sale.contract.currency">
+            <field name="name">Plantilla: Pago Express 75/25</field>
+            <field name="contract_id" ref="sale_contract_automation.demo_contract_2"/>
+            <field name="source_currency_id" ref="base.USD"/>
+            <field name="target_currency_id" ref="base.CRC"/>
+            <field name="amount_usd">1.00</field>
+            <field name="exchange_rate">525.00</field>
+            <field name="payment_stage_1_percent">75.0</field>
+            <field name="payment_stage_2_percent">25.0</field>
+            <field name="is_auto_converted">True</field>
+        </record>
+
+    </data>
+
+</odoo>

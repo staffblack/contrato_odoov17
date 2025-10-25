@@ -1,0 +1,519 @@
+/* Estilos para el Generador de Contratos Word */
+
+/* Contenedor principal */
+.contract-wizard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Encabezado del wizard */
+.wizard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+}
+
+.wizard-header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 300;
+}
+
+.wizard-header .subtitle {
+    margin-top: 10px;
+    opacity: 0.9;
+    font-size: 16px;
+}
+
+/* Navegación del wizard */
+.wizard-nav {
+    background: #f8f9fa;
+    padding: 15px 30px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.wizard-steps {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wizard-steps li {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 10px;
+}
+
+.wizard-steps li::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: #dee2e6;
+    z-index: 1;
+}
+
+.wizard-steps li:last-child::after {
+    display: none;
+}
+
+.wizard-steps li.completed::after {
+    background: #28a745;
+}
+
+.wizard-steps li.active {
+    color: #667eea;
+    font-weight: bold;
+}
+
+.wizard-steps li.completed {
+    color: #28a745;
+}
+
+.wizard-step-number {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    background: #dee2e6;
+    color: #666;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.wizard-steps li.active .wizard-step-number {
+    background: #667eea;
+    color: white;
+}
+
+.wizard-steps li.completed .wizard-step-number {
+    background: #28a745;
+    color: white;
+}
+
+/* Contenido del formulario */
+.wizard-content {
+    padding: 30px;
+    background: white;
+}
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+.form-section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+
+/* Campos del formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Textareas específicas */
+.contract-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.specifications-textarea {
+    min-height: 200px;
+}
+
+/* Sección financiera */
+.financial-section {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.financial-section h4 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.payment-breakdown {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.payment-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.payment-amount {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Información bancaria */
+.bank-info {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.bank-info h5 {
+    color: #495057;
+    margin-bottom: 15px;
+}
+
+.bank-table {
+    margin-bottom: 0;
+}
+
+.bank-table th,
+.bank-table td {
+    border: 1px solid #dee2e6;
+    padding: 12px;
+    text-align: center;
+}
+
+.bank-table th {
+    background: #667eea;
+    color: white;
+    font-weight: 600;
+}
+
+.email-confirmation {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 15px;
+    color: #1565c0;
+}
+
+/* Botones de acción */
+.btn-wizard {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-wizard-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-wizard-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.btn-wizard-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+}
+
+.btn-wizard-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(17, 153, 142, 0.3);
+    color: white;
+}
+
+.btn-wizard:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Vista previa del contrato */
+.contract-preview {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.preview-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #667eea;
+}
+
+.preview-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.preview-subtitle {
+    color: #666;
+    font-size: 14px;
+}
+
+.preview-content h4 {
+    color: #667eea;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.preview-content p {
+    text-align: justify;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Contador de palabras */
+.word-counter {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 5px;
+    text-align: right;
+}
+
+/* Barra de progreso */
+.progress-wizard {
+    height: 8px;
+    border-radius: 10px;
+    background: #e9ecef;
+    margin-bottom: 20px;
+}
+
+.progress-bar-wizard {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* Notificaciones */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    max-width: 400px;
+}
+
+.notification {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification-success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.notification-warning {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+}
+
+.notification-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.notification-info {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+/* Pantalla de carga */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.loading-content p {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #666;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .contract-wizard-container {
+        padding: 10px;
+    }
+    
+    .wizard-header {
+        padding: 20px;
+    }
+    
+    .wizard-header h1 {
+        font-size: 24px;
+    }
+    
+    .wizard-nav {
+        padding: 10px;
+    }
+    
+    .wizard-steps {
+        flex-direction: column;
+    }
+    
+    .wizard-steps li {
+        margin-bottom: 10px;
+    }
+    
+    .wizard-steps li::after {
+        display: none;
+    }
+    
+    .wizard-content {
+        padding: 20px;
+    }
+    
+    .financial-section {
+        padding: 20px;
+    }
+    
+    .bank-table {
+        font-size: 12px;
+    }
+    
+    .bank-table th,
+    .bank-table td {
+        padding: 8px 4px;
+    }
+}
+
+/* Estados de validación */
+.field-valid {
+    border-color: #28a745 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.field-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* Animaciones */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Print styles */
+@media print {
+    .wizard-nav,
+    .btn-wizard,
+    .loading-overlay {
+        display: none !important;
+    }
+    
+    .contract-preview {
+        box-shadow: none;
+        border: none;
+    }
+}

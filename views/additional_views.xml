@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Heredar el menú de Ventas para agregar acceso rápido a contratos -->
+        <menuitem id="menu_contract_from_sales" name="Contratos" 
+                  parent="sale.sale_order_menu" sequence="20" 
+                  action="action_contract"/>
+        
+        <!-- Agregar acceso en el menú de Reportes de Ventas -->
+        <menuitem id="menu_contract_reports" name="Reportes de Contratos" 
+                  parent="sale.menu_sale_report" sequence="15" 
+                  action="action_contract"/>
+        
+        <!-- Heredar vista de formulario de sale.order para mostrar estadísticas de contratos en el dashboard -->
+        <record id="view_order_form_inherit_contract_dashboard" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.dashboard</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Agregar sección de estadísticas de contratos en el formulario principal -->
+                <xpath expr="//sheet//group[@name='order_total']" position="after">
+                    <group name="contract_statistics" 
+                           attrs="{'invisible': [('contract_count', '=', 0)]}">
+                        <group string="Contratos Asociados">
+                            <field name="contract_count" readonly="1"/>
+                            <button name="action_view_related_contracts" type="object" 
+                                    string="Ver Contratos" class="btn-link"/>
+                        </group>
+                        <group string="Último Contrato">
+                            <field name="last_contract_date" readonly="1"/>
+                            <field name="last_contract_state" readonly="1"/>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Vista para mostrar reportes de contratos por período -->
+        <record id="view_contract_report_form" model="ir.ui.view">
+            <field name="name">contract.report.form</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <form string="Reporte de Contratos">
+                    <header>
+                        <button name="action_generate_pdf_report" type="object" 
+                                string="Generar PDF" class="btn-primary"/>
+                        <button name="action_export_excel" type="object" 
+                                string="Exportar Excel" class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="action" 
+                                    name="action_monthly_contracts" icon="fa-calendar">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="monthly_contracts_count" widget="statinfo"/>
+                                    </span>
+                                    <span class="o_stat_text">Este Mes</span>
+                                </div>
+                            </button>
+                            <button class="oe_stat_button" type="action" 
+                                    name="action_revenue_contracts" icon="fa-dollar">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="monthly_revenue" widget="monetary"/>
+                                    </span>
+                                    <span class="o_stat_text">Ingresos Mes</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>Reporte de Contratos</h1>
+                            <p>Generado el: <field name="report_date" readonly="1"/></p>
+                        </div>
+                        
+                        <notebook>
+                            <page string="Resumen General" name="summary">
+                                <group>
+                                    <group>
+                                        <field name="total_contracts_value" widget="monetary"/>
+                                        <field name="average_contract_value" widget="monetary"/>
+                                        <field name="completion_rate" widget="percentage"/>
+                                    </group>
+                                    <group>
+                                        <field name="contracts_this_month" readonly="1"/>
+                                        <field name="contracts_last_month" readonly="1"/>
+                                        <field name="growth_rate" widget="percentage"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Contratos por Tipo de Servicio" name="by_service">
+                                <field name="contracts_by_service" mode="tree">
+                                    <tree>
+                                        <field name="service_type"/>
+                                        <field name="count"/>
+                                        <field name="total_value" widget="monetary"/>
+                                        <field name="average_value" widget="monetary"/>
+                                        <field name="completion_percentage" widget="percentage"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Análisis Temporal" name="temporal">
+                                <field name="contracts_timeline" mode="graph">
+                                    <graph type="bar">
+                                        <field name="month"/>
+                                        <field name="contracts_count"/>
+                                        <field name="total_revenue"/>
+                                    </graph>
+                                </field>
+                            </page>
+                            
+                            <page string="Clientes Principales" name="top_clients">
+                                <field name="top_clients" mode="tree">
+                                    <tree>
+                                        <field name="customer_id"/>
+                                        <field name="contracts_count"/>
+                                        <field name="total_spent" widget="monetary"/>
+                                        <field name="last_contract_date"/>
+                                        <field name="customer_type"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_contract_report" model="ir.actions.act_window">
+            <field name="name">Reportes de Contratos</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_contract_report_form"/>
+            <field name="target">new</field>
+        </record>
+        
+        <!-- Agregar menú de reportes -->
+        <menuitem id="menu_contract_advanced_reports" name="Reportes Avanzados" 
+                  parent="menu_contract_root" sequence="30"/>
+        
+        <menuitem id="menu_contract_analysis" name="Análisis de Contratos" 
+                  parent="menu_contract_advanced_reports" sequence="10" 
+                  action="action_contract_report"/>
+        
+        <!-- Acciones rápidas en el dashboard principal de Odoo -->
+        <record id="action_contract_quick_create" model="ir.actions.act_window">
+            <field name="name">Crear Contrato Rápido</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="context">{'default_state': 'draft', 'form_view_initial_mode': 'edit'}</field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Plantilla para inicio de contrato -->
+        <record id="email_template_contract_start" model="mail.template">
+            <field name="name">Contrato: Inicio de Servicio</field>
+            <field name="model_id" ref="model_sale_contract_automation"/>
+            <field name="subject">Inicio de su contrato - {{object.name}}</field>
+            <field name="email_from">%(company)s</field>
+            <field name="email_to">{{object.partner_id.email}}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin:0px;padding:0px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                        <tr>
+                            <td style="padding:20px 0px 20px 0px;">
+                                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                    <tr>
+                                        <td style="padding:0px 0px 0px 0px; font-size:16px; line-height:1.4; color:#1f2937;">
+                                            <p style="margin:0; padding:0;">Estimado/a {{object.partner_id.name}},</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:16px 0px 0px 0px; font-size:14px; line-height:1.6; color:#374151;">
+                                            <p style="margin:0; padding:0;">Nos complace informarle que su contrato <strong>{{object.name}}</strong> ha sido activado exitosamente.</p>
+                                            <p style="margin:0; padding:0;">Detalles del contrato:</p>
+                                            <ul>
+                                                <li><strong>Fecha de inicio:</strong> {{object.date_start}}</li>
+                                                <li><strong>Fecha de finalización:</strong> {{object.date_end}}</li>
+                                                <li><strong>Valor mensual:</strong> {{object.amount}}</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            ]]></field>
+            <field name="lang">{{object.partner_id.lang}}</field>
+            <field name="auto_delete">True</field>
+        </record>
+
+        <!-- Plantilla para notificación de renovación -->
+        <record id="email_template_contract_renewal" model="mail.template">
+            <field name="name">Contrato: Notificación de Renovación</field>
+            <field name="model_id" ref="model_contract_renewal"/>
+            <field name="subject">Su contrato vence pronto - {{object.contract_id.name}}</field>
+            <field name="email_from">%(company)s</field>
+            <field name="email_to">{{object.contract_id.partner_id.email}}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin:0px;padding:0px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                        <tr>
+                            <td style="padding:20px 0px 20px 0px;">
+                                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                    <tr>
+                                        <td style="padding:0px 0px 0px 0px; font-size:16px; line-height:1.4; color:#1f2937;">
+                                            <p style="margin:0; padding:0;">Estimado/a {{object.contract_id.partner_id.name}},</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:16px 0px 0px 0px; font-size:14px; line-height:1.6; color:#374151;">
+                                            <p style="margin:0; padding:0;">Su contrato <strong>{{object.contract_id.name}}</strong> vence el <strong>{{object.renewal_date}}</strong>.</p>
+                                            <p style="margin:0; padding:0;">Le recordamos renovar su contrato para continuar recibiendo nuestros servicios sin interrupciones.</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            ]]></field>
+            <field name="lang">{{object.contract_id.partner_id.lang}}</field>
+            <field name="auto_delete">True</field>
+        </record>
+
+        <!-- Plantilla para factura generada automáticamente -->
+        <record id="email_template_contract_invoice" model="mail.template">
+            <field name="name">Contrato: Factura Generada</field>
+            <field name="model_id" ref="model_contract_invoice"/>
+            <field name="subject">Factura generada - {{object.invoice_id.name}}</field>
+            <field name="email_from">%(company)s</field>
+            <field name="email_to">{{object.contract_id.partner_id.email}}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin:0px;padding:0px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                        <tr>
+                            <td style="padding:20px 0px 20px 0px;">
+                                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                                    <tr>
+                                        <td style="padding:0px 0px 0px 0px; font-size:16px; line-height:1.4; color:#1f2937;">
+                                            <p style="margin:0; padding:0;">Estimado/a {{object.contract_id.partner_id.name}},</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:16px 0px 0px 0px; font-size:14px; line-height:1.6; color:#374151;">
+                                            <p style="margin:0; padding:0;">Se ha generado automáticamente la factura <strong>{{object.invoice_id.name}}</strong> para su contrato <strong>{{object.contract_id.name}}</strong>.</p>
+                                            <p style="margin:0; padding:0;">Monto: {{object.invoice_id.amount_total}} {{object.invoice_id.currency_id.name}}</p>
+                                            <p style="margin:0; padding:0;">Puede acceder a la factura desde su panel de cliente o contacto a nuestro equipo comercial.</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            ]]></field>
+            <field name="lang">{{object.contract_id.partner_id.lang}}</field>
+            <field name="auto_delete">True</field>
+        </record>
+    </data>
+</odoo>

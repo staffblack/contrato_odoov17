@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menú principal del módulo -->
+        <menuitem id="menu_contract_automation_root"
+                  name="Automatización de Contratos"
+                  sequence="15"
+                  web_icon="sale_contract_automation,static/description/icon.png"
+                  groups="group_contract_automation_user"/>
+
+        <!-- Submenús principales -->
+        <menuitem id="menu_contract_automation_contracts"
+                  name="Contratos"
+                  parent="menu_contract_automation_root"
+                  sequence="1"/>
+
+        <menuitem id="menu_contract_automation_templates"
+                  name="Plantillas"
+                  parent="menu_contract_automation_root"
+                  sequence="2"/>
+
+        <menuitem id="menu_contract_automation_automation"
+                  name="Automatización"
+                  parent="menu_contract_automation_root"
+                  sequence="3"/>
+
+        <menuitem id="menu_contract_automation_reports"
+                  name="Reportes"
+                  parent="menu_contract_automation_root"
+                  sequence="4"/>
+
+        <menuitem id="menu_contract_automation_configuration"
+                  name="Configuración"
+                  parent="menu_contract_automation_root"
+                  sequence="5"
+                  groups="group_contract_automation_manager"/>
+
+        <!-- Elementos de menú específicos para contratos -->
+        <menuitem id="menu_contract_automation_contracts_list"
+                  name="Todos los Contratos"
+                  parent="menu_contract_automation_contracts"
+                  action="action_sale_contract_automation"
+                  sequence="1"/>
+
+        <menuitem id="menu_contract_automation_contracts_active"
+                  name="Contratos Activos"
+                  parent="menu_contract_automation_contracts"
+                  action="action_sale_contract_automation_active"
+                  sequence="2"/>
+
+        <menuitem id="menu_contract_automation_contracts_renewal"
+                  name="Renovaciones Pendientes"
+                  parent="menu_contract_automation_contracts"
+                  action="action_contract_renewal_pending"
+                  sequence="3"/>
+
+        <!-- Elementos de menú para plantillas -->
+        <menuitem id="menu_contract_automation_templates_list"
+                  name="Plantillas de Contrato"
+                  parent="menu_contract_automation_templates"
+                  action="action_contract_template"
+                  sequence="1"/>
+
+        <!-- Elementos de menú para automatización -->
+        <menuitem id="menu_contract_automation_config"
+                  name="Configuración Automática"
+                  parent="menu_contract_automation_automation"
+                  action="action_contract_automation_config"
+                  sequence="1"/>
+
+        <menuitem id="menu_contract_automation_jobs"
+                  name="Trabajos Programados"
+                  parent="menu_contract_automation_automation"
+                  action="action_contract_cron_jobs"
+                  sequence="2"/>
+
+        <!-- Configuración -->
+        <menuitem id="menu_contract_automation_settings"
+                  name="Configuración General"
+                  parent="menu_contract_automation_configuration"
+                  action="action_contract_config_settings"
+                  sequence="1"/>
+
+        <menuitem id="menu_contract_automation_groups"
+                  name="Grupos y Accesos"
+                  parent="menu_contract_automation_configuration"
+                  action="base.action_res_groups"
+                  sequence="2"/>
+    </data>
+</odoo>

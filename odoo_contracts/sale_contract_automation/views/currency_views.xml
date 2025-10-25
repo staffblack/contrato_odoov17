@@ -1,0 +1,644 @@
+<!-- -*- coding: utf-8 -*-
+Vistas para el módulo de gestión de monedas y cálculos
+Incluye formularios, listas y acciones para contratos de venta
+-->
+
+<odoo>
+    <!-- Vista de formulario principal para cálculos de moneda -->
+    <record id="view_sale_contract_currency_form" model="ir.ui.view">
+        <field name="name">sale.contract.currency.form</field>
+        <field name="model">sale.contract.currency</field>
+        <field name="arch" type="xml">
+            <form string="Cálculo de Moneda">
+                <header>
+                    <button name="action_calculate_all" 
+                            type="object" 
+                            string="Calcular Todo" 
+                            class="btn-primary"
+                            icon="fa-calculator"/>
+                    <button name="action_update_exchange_rate" 
+                            type="object" 
+                            string="Actualizar Tasa" 
+                            class="btn-default"
+                            icon="fa-refresh"/>
+                    <field name="is_calculated" widget="boolean_button" 
+                           options='{"terminology": {"string_true": "Calculado", "string_false": "Pendiente"}}'/>
+                </header>
+                <sheet>
+                    <!-- Información básica -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Descripción del cálculo..."/>
+                        </h1>
+                        <h3>
+                            <field name="contract_id" readonly="1"/>
+                        </h3>
+                    </div>
+                    
+                    <!-- Configuración de conversión -->
+                    <group name="currency_conversion">
+                        <group name="source_currency">
+                            <field name="source_currency_id" readonly="1"/>
+                            <field name="amount_usd"/>
+                            <field name="is_auto_converted"/>
+                        </group>
+                        <group name="target_currency">
+                            <field name="target_currency_id"/>
+                            <field name="exchange_rate" 
+                                   attrs="{'readonly': [('is_auto_converted', '=', True)]}"/>
+                            <field name="exchange_rate_date"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Resultados de conversión -->
+                    <group name="conversion_results" string="Resultados de Conversión">
+                        <group>
+                            <field name="amount_local" readonly="1"/>
+                            <field name="subtotal" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="tax_amount" readonly="1"/>
+                            <field name="total_amount" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Desglose por etapas -->
+                    <notebook>
+                        <page name="payment_stages" string="Desglose por Etapas">
+                            <group>
+                                <group name="stage_1_config">
+                                    <field name="payment_stage_1_percent"/>
+                                    <field name="payment_stage_1_amount" readonly="1"/>
+                                </group>
+                                <group name="stage_2_config">
+                                    <field name="payment_stage_2_percent"/>
+                                    <field name="payment_stage_2_amount" readonly="1"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Montos en texto -->
+                            <group string="Montos en Texto">
+                                <group>
+                                    <field name="amount_text" readonly="1" 
+                                           options="{'type': 'text'}"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Cronograma de pagos -->
+                            <group string="Cronograma de Pagos">
+                                <group>
+                                    <div class="alert alert-info">
+                                        <strong>Etapa 1 - Pago Inicial</strong><br/>
+                                        Porcentaje: <field name="payment_stage_1_percent" readonly="1"/>%<br/>
+                                        Monto: <field name="payment_stage_1_amount" readonly="1"/><br/>
+                                        <strong>Texto:</strong> <field name="payment_stage_1_text" readonly="1"/>
+                                    </div>
+                                </group>
+                                <group>
+                                    <div class="alert alert-warning">
+                                        <strong>Etapa 2 - Pago Final</strong><br/>
+                                        Porcentaje: <field name="payment_stage_2_percent" readonly="1"/>%<br/>
+                                        Monto: <field name="payment_stage_2_amount" readonly="1"/><br/>
+                                        <strong>Texto:</strong> <field name="payment_stage_2_text" readonly="1"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page name="calculation_info" string="Información de Cálculo">
+                            <group>
+                                <field name="calculation_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <!-- Log de actividad -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de lista para cálculos de moneda -->
+    <record id="view_sale_contract_currency_tree" model="ir.ui.view">
+        <field name="name">sale.contract.currency.tree</field>
+        <field name="model">sale.contract.currency</field>
+        <field name="arch" type="xml">
+            <tree string="Cálculos de Moneda" decoration-muted="not is_calculated" 
+                  decoration-success="is_calculated" default_order="create_date desc">
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="source_currency_id"/>
+                <field name="target_currency_id"/>
+                <field name="amount_usd" widget="monetary"/>
+                <field name="amount_local" widget="monetary"/>
+                <field name="total_amount" widget="monetary"/>
+                <field name="is_calculated" invisible="1"/>
+                <field name="calculation_date"/>
+                <button name="action_calculate_all" 
+                        type="object" 
+                        icon="fa-calculator" 
+                        title="Calcular"/>
+                <button name="action_update_exchange_rate" 
+                        type="object" 
+                        icon="fa-refresh" 
+                        title="Actualizar Tasa"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista kanban para cálculos de moneda -->
+    <record id="view_sale_contract_currency_kanban" model="ir.ui.view">
+        <field name="name">sale.contract.currency.kanban</field>
+        <field name="model">sale.contract.currency</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="target_currency_id"/>
+                <field name="amount_usd"/>
+                <field name="amount_local"/>
+                <field name="total_amount"/>
+                <field name="is_calculated"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top mb-2">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                                <div class="o_kanban_record_top_right">
+                                    <t t-if="record.is_calculated.raw_value">
+                                        <span class="badge badge-success">Calculado</span>
+                                    </t>
+                                    <t t-if="!record.is_calculated.raw_value">
+                                        <span class="badge badge-warning">Pendiente</span>
+                                    </t>
+                                </div>
+                            </div>
+                            
+                            <div class="o_kanban_record_body">
+                                <div class="mb-1">
+                                    <strong>Contrato:</strong> 
+                                    <field name="contract_id"/>
+                                </div>
+                                
+                                <div class="mb-1">
+                                    <strong>USD:</strong> 
+                                    <field name="amount_usd" widget="monetary"/>
+                                    <strong>→</strong>
+                                    <field name="target_currency_id"/>
+                                </div>
+                                
+                                <div class="mb-1">
+                                    <strong>Total:</strong> 
+                                    <field name="total_amount" widget="monetary"/>
+                                </div>
+                                
+                                <div>
+                                    <strong>Fecha cálculo:</strong> 
+                                    <field name="calculation_date"/>
+                                </div>
+                            </div>
+                            
+                            <div class="o_kanban_record_bottom">
+                                <div class="o_kanban_bottom_left">
+                                    <button class="btn btn-sm btn-primary" 
+                                            name="action_calculate_all" 
+                                            type="object" 
+                                            title="Calcular Todo">
+                                        <i class="fa fa-calculator"/> Calcular
+                                    </button>
+                                </div>
+                                <div class="o_kanban_bottom_right">
+                                    <button class="btn btn-sm btn-default" 
+                                            name="action_update_exchange_rate" 
+                                            type="object" 
+                                            title="Actualizar Tasa">
+                                        <i class="fa fa-refresh"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista de formulario extendida para contratos de venta -->
+    <record id="view_sale_contract_currency_mixin_form" model="ir.ui.view">
+        <field name="name">sale.contract.currency.mixin.form</field>
+        <field name="model">sale.contract</field>
+        <field name="inherit_id" ref="sale_contract_automation.view_sale_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='financial']" position="after">
+                <page name="currency_management" string="Gestión de Monedas">
+                    <header>
+                        <button name="action_add_currency_calculation" 
+                                type="object" 
+                                string="Agregar Cálculo" 
+                                class="btn-primary"
+                                icon="fa-plus"/>
+                        <button name="action_calculate_all_currencies" 
+                                type="object" 
+                                string="Recalcular Todo" 
+                                class="btn-default"
+                                icon="fa-calculator"/>
+                    </header>
+                    
+                    <!-- Resumen de totales -->
+                    <group name="currency_summary" string="Resumen de Totales">
+                        <group>
+                            <field name="total_usd" widget="monetary" readonly="1"/>
+                            <field name="total_local" widget="monetary" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="total_taxes" widget="monetary" readonly="1"/>
+                            <field name="grand_total" widget="monetary" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Lista de cálculos -->
+                    <field name="currency_calc_ids" 
+                           mode="kanban" 
+                           context="{'default_contract_id': active_id}">
+                        <kanban>
+                            <field name="name"/>
+                            <field name="target_currency_id"/>
+                            <field name="amount_usd"/>
+                            <field name="amount_local"/>
+                            <field name="total_amount"/>
+                            <field name="is_calculated"/>
+                            <templates>
+                                <t t-name="kanban-box">
+                                    <div class="oe_kanban_global_click">
+                                        <div class="o_kanban_record_top mb-2">
+                                            <div class="o_kanban_record_headings">
+                                                <strong class="o_kanban_record_title">
+                                                    <field name="name"/>
+                                                </strong>
+                                            </div>
+                                            <div class="o_kanban_record_top_right">
+                                                <t t-if="record.is_calculated.raw_value">
+                                                    <span class="badge badge-success">OK</span>
+                                                </t>
+                                                <t t-if="!record.is_calculated.raw_value">
+                                                    <span class="badge badge-warning">Pendiente</span>
+                                                </t>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="o_kanban_record_body">
+                                            <div class="mb-1">
+                                                <strong>USD:</strong> 
+                                                <field name="amount_usd" widget="monetary"/>
+                                                <strong>→</strong>
+                                                <field name="target_currency_id"/>
+                                            </div>
+                                            
+                                            <div class="mb-1">
+                                                <strong>Total:</strong> 
+                                                <field name="total_amount" widget="monetary"/>
+                                            </div>
+                                            
+                                            <div>
+                                                <strong>Fecha:</strong> 
+                                                <field name="calculation_date"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="o_kanban_record_bottom">
+                                            <div class="o_kanban_bottom_right">
+                                                <button class="btn btn-sm btn-primary" 
+                                                        name="action_calculate_all" 
+                                                        type="object" 
+                                                        title="Calcular">
+                                                    <i class="fa fa-calculator"/>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vista de lista extendida para contratos de venta -->
+    <record id="view_sale_contract_currency_mixin_tree" model="ir.ui.view">
+        <field name="name">sale.contract.currency.mixin.tree</field>
+        <field name="model">sale.contract</field>
+        <field name="inherit_id" ref="sale_contract_automation.view_sale_contract_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_untaxed']" position="after">
+                <field name="total_usd" optional="hide"/>
+                <field name="total_local" optional="hide"/>
+                <field name="grand_total" optional="hide"/>
+                <field name="currency_calc_ids" widget="stat_info" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Acciones de ventana para cálculos de moneda -->
+    <record id="action_sale_contract_currency" model="ir.actions.act_window">
+        <field name="name">Cálculos de Moneda</field>
+        <field name="res_model">sale.contract.currency</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ¡Crea tu primer cálculo de moneda!
+            </p>
+            <p>
+                Gestiona la conversión automática de USD a moneda local,<br/>
+                configura pagos por etapas y formatea montos en texto.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_sale_contract_currency_tree" model="ir.actions.act_window">
+        <field name="name">Cálculos de Moneda (Lista)</field>
+        <field name="res_model">sale.contract.currency</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_id" ref="view_sale_contract_currency_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Lista de cálculos de moneda
+            </p>
+        </field>
+    </record>
+
+    <!-- Acciones contextuales desde contrato -->
+    <record id="action_currency_calc_from_contract" model="ir.actions.act_window">
+        <field name="name">Cálculos de Moneda del Contrato</field>
+        <field name="res_model">sale.contract.currency</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('contract_id', '=', active_id)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay cálculos de moneda para este contrato
+            </p>
+            <p>
+                Agrega el primer cálculo de moneda para este contrato.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menús de navegación -->
+    <menuitem id="menu_contract_currency_root" 
+              name="Gestión de Monedas" 
+              parent="sale_contract_automation.menu_contract_root" 
+              sequence="20"/>
+              
+    <menuitem id="menu_contract_currency_calc" 
+              name="Cálculos de Moneda" 
+              parent="menu_contract_currency_root" 
+              action="action_sale_contract_currency" 
+              sequence="10"/>
+
+    <!-- Filtros y agrupaciones -->
+    <record id="view_sale_contract_currency_filter" model="ir.ui.view">
+        <field name="name">sale.contract.currency.search</field>
+        <field name="model">sale.contract.currency</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Cálculos de Moneda">
+                <field name="name" string="Descripción"/>
+                <field name="contract_id" string="Contrato"/>
+                <field name="target_currency_id" string="Moneda"/>
+                
+                <separator/>
+                
+                <filter string="Calculados" name="calculated" 
+                        domain="[('is_calculated', '=', True)]"/>
+                <filter string="Pendientes" name="pending" 
+                        domain="[('is_calculated', '=', False)]"/>
+                
+                <separator/>
+                
+                <group expand="0" string="Agrupar por">
+                    <filter string="Contrato" name="group_by_contract" 
+                            context="{'group_by': 'contract_id'}"/>
+                    <filter string="Moneda" name="group_by_currency" 
+                            context="{'group_by': 'target_currency_id'}"/>
+                    <filter string="Fecha" name="group_by_date" 
+                            context="{'group_by': 'calculation_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista de cronograma de pagos -->
+    <record id="view_payment_schedule_form" model="ir.ui.view">
+        <field name="name">payment.schedule.form</field>
+        <field name="model">sale.contract.currency</field>
+        <field name="arch" type="xml">
+            <form string="Cronograma de Pagos">
+                <header>
+                    <button string="Imprimir Cronograma" 
+                            type="object" 
+                            name="action_print_schedule" 
+                            class="btn-primary"
+                            icon="fa-print"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Cronograma de Pagos</h1>
+                        <h3>
+                            <field name="contract_id" readonly="1"/>
+                        </h3>
+                    </div>
+                    
+                    <!-- Información del contrato -->
+                    <group name="contract_info">
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="total_amount" readonly="1" 
+                                   decoration-bf="1" 
+                                   widget="monetary"/>
+                            <field name="target_currency_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="calculation_date" readonly="1"/>
+                            <field name="exchange_rate" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Cronograma detallado -->
+                    <notebook>
+                        <page name="schedule_detail" string="Detalle del Cronograma">
+                            <group>
+                                <group name="stage_1_schedule">
+                                    <div class="alert alert-info">
+                                        <h4>ETAPA 1 - PAGO INICIAL</h4>
+                                        <p><strong>Descripción:</strong> Pago por firma del contrato</p>
+                                        <p><strong>Porcentaje:</strong> <field name="payment_stage_1_percent" readonly="1"/>%</p>
+                                        <p><strong>Monto:</strong> <field name="payment_stage_1_amount" readonly="1" 
+                                                                       widget="monetary" 
+                                                                       options="{'currency_field': 'target_currency_id'}"/></p>
+                                        <p><strong>Monto en texto:</strong></p>
+                                        <p><field name="payment_stage_1_text" readonly="1"/></p>
+                                        <p><strong>Fecha estimada:</strong> Al momento de la firma</p>
+                                    </div>
+                                </group>
+                                
+                                <group name="stage_2_schedule">
+                                    <div class="alert alert-warning">
+                                        <h4>ETAPA 2 - PAGO FINAL</h4>
+                                        <p><strong>Descripción:</strong> Pago por entrega/culminación</p>
+                                        <p><strong>Porcentaje:</strong> <field name="payment_stage_2_percent" readonly="1"/>%</p>
+                                        <p><strong>Monto:</strong> <field name="payment_stage_2_amount" readonly="1" 
+                                                                       widget="monetary" 
+                                                                       options="{'currency_field': 'target_currency_id'}"/></p>
+                                        <p><strong>Monto en texto:</strong></p>
+                                        <p><field name="payment_stage_2_text" readonly="1"/></p>
+                                        <p><strong>Fecha estimada:</strong> Al finalizar entrega</p>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page name="summary" string="Resumen Total">
+                            <group string="Desglose Financiero">
+                                <group>
+                                    <field name="amount_usd" readonly="1"/>
+                                    <field name="subtotal" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="tax_amount" readonly="1"/>
+                                    <field name="total_amount" readonly="1" 
+                                           decoration-bf="1"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Total en Texto">
+                                <div class="alert alert-success">
+                                    <field name="amount_text" readonly="1" 
+                                           style="font-size: 16px; font-weight: bold;"/>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Widget stat para mostrar información de monedas en contratos -->
+    <template id="currency_stat_widget" inherit_id="sale_contract_automation.assets_backend" 
+              name="Currency Assets" priority="20">
+        <xpath expr="//script[@src='/sale_contract_automation/static/src/js/contract_dashboard.js']" 
+               position="after">
+            <script type="text/javascript">
+                odoo.define('sale_contract_automation.currency_stats', function (require) {
+                    "use strict";
+                    
+                    var Widget = require('web.Widget');
+                    
+                    // Widget para estadísticas de monedas
+                    var CurrencyStatsWidget = Widget.extend({
+                        template: 'sale_contract_automation.CurrencyStats',
+                        
+                        init: function (parent, data) {
+                            this._super(parent, data);
+                            this.currency_data = data.currency_data || {};
+                        },
+                        
+                        start: function () {
+                            this._render_stats();
+                            return this._super();
+                        },
+                        
+                        _render_stats: function () {
+                            var self = this;
+                            var stats = {
+                                total_usd: 0,
+                                total_local: 0,
+                                total_contracts: 0,
+                                calculated_contracts: 0,
+                                pending_contracts: 0
+                            };
+                            
+                            // Calcular estadísticas
+                            Object.keys(this.currency_data).forEach(function(contract_id) {
+                                var contract_data = self.currency_data[contract_id];
+                                stats.total_usd += contract_data.total_usd || 0;
+                                stats.total_local += contract_data.total_local || 0;
+                                stats.total_contracts += 1;
+                                
+                                if (contract_data.is_calculated) {
+                                    stats.calculated_contracts += 1;
+                                } else {
+                                    stats.pending_contracts += 1;
+                                }
+                            });
+                            
+                            // Renderizar estadísticas
+                            var $stats = this.$el.find('.currency-stats');
+                            $stats.empty();
+                            
+                            if (stats.total_contracts > 0) {
+                                var stats_html = '<div class="row">' +
+                                    '<div class="col-md-3">' +
+                                        '<div class="panel panel-primary">' +
+                                            '<div class="panel-heading text-center">' +
+                                                '<h4>Total USD</h4>' +
+                                            '</div>' +
+                                            '<div class="panel-body text-center">' +
+                                                '<h3>$' + stats.total_usd.toLocaleString() + '</h3>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div class="col-md-3">' +
+                                        '<div class="panel panel-success">' +
+                                            '<div class="panel-heading text-center">' +
+                                                '<h4>Total Local</h4>' +
+                                            '</div>' +
+                                            '<div class="panel-body text-center">' +
+                                                '<h3>' + stats.total_local.toLocaleString() + '</h3>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div class="col-md-3">' +
+                                        '<div class="panel panel-info">' +
+                                            '<div class="panel-heading text-center">' +
+                                                '<h4>Calculados</h4>' +
+                                            '</div>' +
+                                            '<div class="panel-body text-center">' +
+                                                '<h3>' + stats.calculated_contracts + '</h3>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div class="col-md-3">' +
+                                        '<div class="panel panel-warning">' +
+                                            '<div class="panel-heading text-center">' +
+                                                '<h4>Pendientes</h4>' +
+                                            '</div>' +
+                                            '<div class="panel-body text-center">' +
+                                                '<h3>' + stats.pending_contracts + '</h3>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                                
+                                $stats.html(stats_html);
+                            }
+                        }
+                    });
+                    
+                    // Registrar widget
+                    window.CurrencyStatsWidget = CurrencyStatsWidget;
+                });
+            </script>
+        </xpath>
+    </template>
+
+</odoo>

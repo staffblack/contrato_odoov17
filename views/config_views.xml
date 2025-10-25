@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vista de Configuración de Tipos de Servicio -->
+        <record id="view_service_type_form" model="ir.ui.view">
+            <field name="name">service.type.form</field>
+            <field name="model">service.type</field>
+            <field name="arch" type="xml">
+                <form string="Tipos de Servicio">
+                    <sheet>
+                        <widget name="web_ribbon" title="Archivado" bg_color="bg-secondary" 
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" 
+                                    name="action_view_contracts" icon="fa-file-text-o">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="contract_count" widget="statinfo"/>
+                                    </span>
+                                    <span class="o_stat_text">Contratos</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                        
+                        <div class="oe_title">
+                            <label for="name" string="Nombre del Tipo de Servicio"/>
+                            <h1>
+                                <field name="name" placeholder="Ej: Asesoría en Tesis"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="category"/>
+                                <field name="default_duration_days"/>
+                                <field name="default_pages"/>
+                            </group>
+                            <group>
+                                <field name="default_price" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="sequence"/>
+                                <field name="active" invisible="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Descripción" name="description">
+                                <field name="description" widget="html"/>
+                            </page>
+                            
+                            <page string="Incluye por Defecto" name="default_inclusions">
+                                <field name="default_inclusions" widget="html" 
+                                       placeholder="Lista de servicios incluidos por defecto"/>
+                            </page>
+                            
+                            <page string="Obligaciones por Defecto" name="default_obligations">
+                                <field name="default_obligations" widget="html" 
+                                       placeholder="Obligaciones estándar del proveedor"/>
+                                <separator string="Obligaciones del Cliente"/>
+                                <field name="default_client_obligations" widget="html" 
+                                       placeholder="Obligaciones estándar del cliente"/>
+                            </page>
+                            
+                            <page string="Configuración" name="config">
+                                <group>
+                                    <group>
+                                        <field name="requires_capacity_hours"/>
+                                        <field name="default_capacity_hours"/>
+                                        <field name="requires_weekly_checkups"/>
+                                    </group>
+                                    <group>
+                                        <field name="max_correction_days"/>
+                                        <field name="default_plagiarism_limit" widget="percentage"/>
+                                        <field name="template_id"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <record id="view_service_type_tree" model="ir.ui.view">
+            <field name="name">service.type.tree</field>
+            <field name="model">service.type</field>
+            <field name="arch" type="xml">
+                <tree string="Tipos de Servicio" decoration-muted="active==False">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="default_duration_days"/>
+                    <field name="default_price" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="contract_count"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="view_service_type_search" model="ir.ui.view">
+            <field name="name">service.type.search</field>
+            <field name="model">service.type</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Tipos de Servicio">
+                    <field name="name" string="Nombre"/>
+                    <field name="category" string="Categoría"/>
+                    <separator/>
+                    <filter string="Activos" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactivos" name="inactive" domain="[('active', '=', False)]"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter string="Categoría" name="group_by_category" 
+                                context="{'group_by': 'category'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <record id="action_service_type" model="ir.actions.act_window">
+            <field name="name">Tipos de Servicio</field>
+            <field name="res_model">service.type</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crear el primer tipo de servicio
+                </p>
+                <p>
+                    Configure los diferentes tipos de servicios que ofrece su empresa.<br/>
+                    Cada tipo incluye configuración por defecto para contratos.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Vista de Dashboard de Contratos -->
+        <record id="view_contract_dashboard" model="ir.ui.view">
+            <field name="name">contract.dashboard</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <form string="Panel de Control de Contratos">
+                    <header>
+                        <button string="Nuevo Contrato" type="object" 
+                                name="action_create_contract" class="btn-primary"/>
+                        <button string="Ver Todos los Contratos" type="action" 
+                                name="action_contract" class="btn-secondary"/>
+                    </header>
+                    
+                    <div class="container-fluid o_contract_dashboard">
+                        <div class="row">
+                            <!-- Estadísticas Principales -->
+                            <div class="col-12 col-lg-3">
+                                <div class="card bg-primary text-white mb-4">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-9">
+                                                <h5 class="card-title">Total Contratos</h5>
+                                                <h2>
+                                                    <field name="total_contracts_count" readonly="1"/>
+                                                </h2>
+                                            </div>
+                                            <div class="col-3 text-right">
+                                                <i class="fa fa-file-text-o fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="text-white">Ver detalles</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-lg-3">
+                                <div class="card bg-success text-white mb-4">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-9">
+                                                <h5 class="card-title">Ejecutados</h5>
+                                                <h2>
+                                                    <field name="executed_contracts_count" readonly="1"/>
+                                                </h2>
+                                            </div>
+                                            <div class="col-3 text-right">
+                                                <i class="fa fa-check-circle fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="text-white">Ver ejecutados</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-lg-3">
+                                <div class="card bg-warning text-white mb-4">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-9">
+                                                <h5 class="card-title">Pendientes</h5>
+                                                <h2>
+                                                    <field name="pending_contracts_count" readonly="1"/>
+                                                </h2>
+                                            </div>
+                                            <div class="col-3 text-right">
+                                                <i class="fa fa-clock-o fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="text-white">Ver pendientes</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-lg-3">
+                                <div class="card bg-danger text-white mb-4">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-9">
+                                                <h5 class="card-title">Vencidos</h5>
+                                                <h2>
+                                                    <field name="overdue_contracts_count" readonly="1"/>
+                                                </h2>
+                                            </div>
+                                            <div class="col-3 text-right">
+                                                <i class="fa fa-exclamation-triangle fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="text-white">Ver vencidos</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Gráficos y Tablas -->
+                        <div class="row">
+                            <div class="col-12 col-lg-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Contratos por Estado</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="contractsByStateChart" width="400" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-lg-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Servicios Más Contratados</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Asesoría en Tesis
+                                                <span class="badge badge-primary badge-pill">15</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Desarrollo de Artículos
+                                                <span class="badge badge-primary badge-pill">12</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Corrección y Revisión
+                                                <span class="badge badge-primary badge-pill">8</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Capacitación
+                                                <span class="badge badge-primary badge-pill">5</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contratos Recientes -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title">Contratos Recientes</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <table class="table table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th>Número</th>
+                                                    <th>Cliente</th>
+                                                    <th>Servicio</th>
+                                                    <th>Fecha</th>
+                                                    <th>Estado</th>
+                                                    <th>Monto</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>CT-2025-001</td>
+                                                    <td>Juan Pérez</td>
+                                                    <td>Asesoría en Tesis</td>
+                                                    <td>25/10/2025</td>
+                                                    <td><span class="badge badge-success">Aprobado</span></td>
+                                                    <td>$275.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>CT-2025-002</td>
+                                                    <td>María García</td>
+                                                    <td>Desarrollo de Artículo</td>
+                                                    <td>24/10/2025</td>
+                                                    <td><span class="badge badge-warning">Confirmado</span></td>
+                                                    <td>$350.00</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_contract_dashboard" model="ir.actions.act_window">
+            <field name="name">Panel de Control</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="view_id" ref="view_contract_dashboard"/>
+            <field name="context">{'dashboard': True}</field>
+        </record>
+        
+        <!-- Menús de Configuración -->
+        <menuitem id="menu_contract_config" name="Configuración" 
+                  parent="menu_contract_root" sequence="100"/>
+        
+        <menuitem id="menu_service_type" name="Tipos de Servicio" 
+                  parent="menu_contract_config" sequence="10" action="action_service_type"/>
+        
+        <menuitem id="menu_contract_dashboard" name="Panel de Control" 
+                  parent="menu_contract_root" sequence="5" action="action_contract_dashboard"/>
+        
+    </data>
+</odoo>

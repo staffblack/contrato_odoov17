@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sequence for contract number -->
+    <record id="seq_contract_contract" model="ir.sequence">
+        <field name="name">Contract</field>
+        <field name="code">contract.contract</field>
+        <field name="prefix">N%(year)s%(month)s%(day)s</field>
+        <field name="padding">6</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <!-- Report action for contract PDF -->
+    <record id="action_contract_report" model="ir.actions.report">
+        <field name="name">Contract PDF</field>
+        <field name="model">contract.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">contract_reports.contract_report</field>
+        <field name="report_file">contract_reports.contract_report</field>
+        <field name="print_report_name">'Contract - %s' % (object.name or '').replace('/', '')</field>
+        <field name="attachment">lambda self: (object.state == 'completed' and ('contract_%s.pdf' % (object.name or ''))) or False</field>
+        <field name="binding_model_id" ref="model_contract_contract"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Secuencia para numeración automática de contratos -->
+        <record id="sequence_contract_wizard" model="ir.sequence">
+            <field name="name">Contract Wizard Sequence</field>
+            <field name="code">contract.wizard</field>
+            <field name="prefix">CONT-</field>
+            <field name="suffix"></field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range">True</field>
+            <field name="implementation">standard</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Configuraciones de grupo para permisos -->
+        <record id="contract_manager_group" model="res.groups">
+            <field name="name">Contract Manager</field>
+            <field name="category_id" ref="base.module_category_contract"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="contract_user_group" model="res.groups">
+            <field name="name">Contract User</field>
+            <field name="category_id" ref="base.module_category_contract"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Configuración de parámetros del sistema -->
+        <record id="contract_default_honorarios" model="ir.config_parameter">
+            <field name="key">contract.default_honorarios</field>
+            <field name="value">275.00</field>
+            <field name="description">Honorarios por defecto para contratos nuevos</field>
+        </record>
+
+        <record id="contract_default_duration" model="ir.config_parameter">
+            <field name="key">contract.default_duration_days</field>
+            <field name="value">30</field>
+            <field name="description">Duración por defecto en días para contratos</field>
+        </record>
+
+        <record id="contract_auto_calculate_payments" model="ir.config_parameter">
+            <field name="key">contract.auto_calculate_payments</field>
+            <field name="value">True</field>
+            <field name="description">Calcular pagos automáticamente</field>
+        </record>
+
+        <record id="contract_require_validation" model="ir.config_parameter">
+            <field name="key">contract.require_validation</field>
+            <field name="value">True</field>
+            <field name="description">Requerir validación antes de generar contrato</field>
+        </record>
+
+        <!-- Plantilla de email para confirmación de contratos -->
+        <record id="email_template_contract_generated" model="mail.template">
+            <field name="name">Contrato Generado - Confirmación</field>
+            <field name="model_id" ref="contract_word.model_contract_wizard"/>
+            <field name="subject">Contrato {{ object.numero_contrato }} - {{ object.contratante_name }}</field>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ object.contratante_name }} &lt;{{ user.email }}&gt;</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #667eea; text-align: center;">Contrato Generado Exitosamente</h2>
+    
+    <p>Estimado/a {{ object.contratante_name }},</p>
+    
+    <p>Nos complace informarle que su contrato de prestación de servicios ha sido generado exitosamente.</p>
+    
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <h3 style="margin-top: 0; color: #495057;">Detalles del Contrato:</h3>
+        <ul>
+            <li><strong>Número de Contrato:</strong> {{ object.numero_contrato }}</li>
+            <li><strong>Contratante:</strong> {{ object.contratante_name }}</li>
+            <li><strong>Cédula:</strong> {{ object.contratante_ci }}</li>
+            <li><strong>Objeto:</strong> {{ object.objeto_contrato }}</li>
+            <li><strong>Honorarios Totales:</strong> ${{ "%.2f"|format(object.honorarios_total) }}</li>
+            <li><strong>Fecha de Inicio:</strong> {{ object.fecha_inicio.strftime('%d/%m/%Y') }}</li>
+            <li><strong>Fecha de Fin:</strong> {{ object.fecha_fin.strftime('%d/%m/%Y') }}</li>
+        </ul>
+    </div>
+    
+    <h3 style="color: #495057;">Próximos Pasos:</h3>
+    <ol>
+        <li>Revise el documento adjunto</li>
+        <li>Firme el contrato en las dos copias</li>
+        <li>Realice el pago del anticipo según las condiciones pactadas</li>
+        <li>Envíe una copia firmada por email o física</li>
+    </ol>
+    
+    <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 20px 0;">
+        <h4 style="margin-top: 0; color: #1565c0;">Información Bancaria:</h4>
+        <p><strong>Banco Produbanco:</strong> 12040658711</p>
+        <p><strong>Banco del Pichincha:</strong> 2209241716</p>
+        <p><strong>Banco del Pacífico:</strong> 1063847717</p>
+        <p><strong>Banco del Austro:</strong> 0617584441</p>
+        <p><strong>Banco de Guayaquil:</strong> 33530981</p>
+        <p><strong>Titular:</strong> Centro de Ayuda Académica Profesional</p>
+        <p><strong>CI:</strong> 1793202299001</p>
+    </div>
+    
+    <p>Para confirmar su depósito o transferencia, envíe el comprobante al email: <strong>ayudaacademicapersonalizada@gmail.com</strong></p>
+    
+    <p>Gracias por confiar en nuestros servicios.</p>
+    
+    <hr style="margin: 30px 0; border: none; border-top: 1px solid #dee2e6;">
+    
+    <p style="text-align: center; color: #6c757d; font-size: 14px;">
+        Centro de Ayuda Académica Profesional<br>
+        ayudaacademicapersonalizada@gmail.com<br>
+        RUC: 1793202299001
+    </p>
+</div>
+            ]]></field>
+        </record>
+
+        <!-- Configuración de automatización -->
+        <record id="automation_contract_email" model="base.automation">
+            <field name="name">Enviar email al generar contrato</field>
+            <field name="model_id" ref="contract_word.model_contract_wizard"/>
+            <field name="trigger">on_create</field>
+            <field name="state">email</field>
+            <field name="template_id" ref="email_template_contract_generated"/>
+            <field name="sequence">1</field>
+        </record>
+
+    </data>
+</odoo>

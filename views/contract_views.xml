@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vista de Formulario de Contratos -->
+        <record id="view_contract_form" model="ir.ui.view">
+            <field name="name">contract.form</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <form string="Contrato de Servicios Profesionales">
+                    <header>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved,executed,cancelled"/>
+                        <button name="action_confirm" type="object" string="Confirmar" 
+                                class="btn-primary" states="draft"/>
+                        <button name="action_approve" type="object" string="Aprobar" 
+                                class="btn-success" states="confirmed"/>
+                        <button name="action_cancel" type="object" string="Cancelar" 
+                                class="btn-danger" states="draft,confirmed"/>
+                        <button name="action_mark_executed" type="object" string="Marcar como Ejecutado" 
+                                class="btn-info" states="approved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="action_view_related_sale_order" 
+                                    icon="fa-shopping-cart" states="draft,confirmed,approved">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Orden de Venta</span>
+                                </div>
+                            </button>
+                            <button class="oe_stat_button" type="object" name="action_print_contract" 
+                                    icon="fa-print">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Imprimir</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <widget name="web_ribbon" title="Borrador" bg_color="bg-danger" 
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                        <widget name="web_ribbon" title="Confirmado" bg_color="bg-warning" 
+                                attrs="{'invisible': [('state', '!=', 'confirmed')]}"/>
+                        <widget name="web_ribbon" title="Aprobado" bg_color="bg-info" 
+                                attrs="{'invisible': [('state', '!=', 'approved')]}"/>
+                        <widget name="web_ribbon" title="Ejecutado" bg_color="bg-success" 
+                                attrs="{'invisible': [('state', '!=', 'executed')]}"/>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" placeholder="Número de Contrato"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="contract_parties">
+                                <field name="contract_number"/>
+                                <field name="contract_date" readonly="1"/>
+                                <field name="delivery_date"/>
+                                <field name="customer_id" widget="res_partner_many2one" 
+                                       context="{'res_partner_search_mode': 'customer'}" 
+                                       placeholder="Cliente/Contratante"/>
+                            </group>
+                            <group name="contract_terms">
+                                <field name="amount" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="service_type"/>
+                                <field name="duration_days"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Información del Servicio" name="service_info">
+                                <group>
+                                    <group>
+                                        <field name="service_title" placeholder="Título del servicio"/>
+                                        <field name="service_description" widget="html" placeholder="Descripción detallada del servicio"/>
+                                    </group>
+                                    <group>
+                                        <field name="service_type" string="Categoría del Servicio"/>
+                                        <field name="pages_expected"/>
+                                        <field name="max_plagiarism_percentage" widget="percentage"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Términos y Condiciones" name="terms_conditions">
+                                <group>
+                                    <field name="service_inclusions" widget="html" 
+                                           placeholder="Incluye capacitación, correcciones, etc."/>
+                                    <field name="client_obligations" widget="html" 
+                                           placeholder="Obligaciones del cliente"/>
+                                    <field name="provider_obligations" widget="html" 
+                                           placeholder="Obligaciones del proveedor"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Información de Pago" name="payment_info">
+                                <group>
+                                    <group name="payment_details">
+                                        <field name="total_amount" widget="monetary"/>
+                                        <field name="first_payment" widget="monetary"/>
+                                        <field name="second_payment" widget="monetary"/>
+                                        <field name="payment_term_1"/>
+                                        <field name="payment_term_2"/>
+                                    </group>
+                                    <group name="payment_method">
+                                        <field name="payment_method"/>
+                                        <field name="bank_accounts" widget="html" 
+                                               placeholder="Información de cuentas bancarias"/>
+                                        <field name="payment_confirmation_email"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Plazos y Cronograma" name="timeline">
+                                <group>
+                                    <group>
+                                        <field name="start_date"/>
+                                        <field name="delivery_date"/>
+                                        <field name="correction_period_days"/>
+                                        <field name="payment_delay_effects" widget="html"/>
+                                    </group>
+                                    <group>
+                                        <field name="capacity_hours"/>
+                                        <field name="weekly_checkups"/>
+                                        <field name="meeting_type"/>
+                                        <field name="communication_format"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Confidencialidad y Jurisdicción" name="legal_info">
+                                <group>
+                                    <field name="confidentiality_terms" widget="html"/>
+                                    <field name="jurisdiction_clause" widget="html"/>
+                                    <field name="arbitration_clause" widget="html"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Anexos y Especificaciones" name="annexes">
+                                <group>
+                                    <field name="technical_specifications" widget="html"/>
+                                    <field name="bibliography_requirements" widget="html"/>
+                                    <field name="format_requirements" widget="html"/>
+                                    <field name="additional_notes" widget="html"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vista de Lista de Contratos -->
+        <record id="view_contract_tree" model="ir.ui.view">
+            <field name="name">contract.tree</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <tree string="Contratos de Servicios Profesionales" decoration-muted="state=='cancelled'" 
+                      decoration-info="state=='draft'" decoration-success="state=='executed'">
+                    <field name="contract_number"/>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="service_type"/>
+                    <field name="total_amount" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="contract_date"/>
+                    <field name="delivery_date"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state=='executed'" 
+                           decoration-info="state=='approved'" 
+                           decoration-warning="state=='confirmed'"
+                           decoration-danger="state=='cancelled'"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vista Kanban de Contratos -->
+        <record id="view_contract_kanban" model="ir.ui.view">
+            <field name="name">contract.kanban</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="contract_number"/>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="service_type"/>
+                    <field name="total_amount" widget="monetary"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_details">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="contract_number"/>
+                                        </strong>
+                                        <div class="o_kanban_record_subtitle">
+                                            <field name="customer_id"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <span class="o_field_badge text-info">
+                                                <field name="service_type"/>
+                                            </span>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <field name="total_amount" widget="monetary"/>
+                                            <field name="currency_id" invisible="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="state" widget="label_selection" 
+                                               options="{'classes': {'draft': 'secondary', 
+                                                                       'confirmed': 'info', 
+                                                                       'approved': 'success', 
+                                                                       'executed': 'success', 
+                                                                       'cancelled': 'danger'}}"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <i class="fa fa-calendar" role="img" aria-label="Fecha"/>
+                                        <t t-esc="record.delivery_date.value"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vista de Búsqueda/Filtros de Contratos -->
+        <record id="view_contract_search" model="ir.ui.view">
+            <field name="name">contract.search</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Contratos">
+                    <field name="contract_number" string="Número de Contrato"/>
+                    <field name="name" string="Nombre/Descripción"/>
+                    <field name="customer_id" string="Cliente"/>
+                    <field name="service_type" string="Tipo de Servicio"/>
+                    <separator/>
+                    <filter string="Borrador" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Confirmados" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Aprobados" name="approved" domain="[('state', '=', 'approved')]"/>
+                    <filter string="Ejecutados" name="executed" domain="[('state', '=', 'executed')]"/>
+                    <filter string="Cancelados" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter string="Vencidos" name="overdue" domain="[('delivery_date', '&lt;', context_today())]"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter string="Cliente" name="group_by_customer" 
+                                context="{'group_by': 'customer_id'}"/>
+                        <filter string="Tipo de Servicio" name="group_by_service_type" 
+                                context="{'group_by': 'service_type'}"/>
+                        <filter string="Estado" name="group_by_state" 
+                                context="{'group_by': 'state'}"/>
+                        <filter string="Fecha de Contrato" name="group_by_contract_date" 
+                                context="{'group_by': 'contract_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Acción de Ventana - Lista de Contratos -->
+        <record id="action_contract" model="ir.actions.act_window">
+            <field name="name">Contratos</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_draft': 1, 'search_default_confirmed': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crear el primer contrato de servicios profesionales
+                </p>
+                <p>
+                    Los contratos incluyen información detallada sobre servicios académicos,<br/>
+                    términos y condiciones, información de pago y cronograma de entrega.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Acción de Ventana - Contratos en Borrador -->
+        <record id="action_contract_draft" model="ir.actions.act_window">
+            <field name="name">Contratos en Borrador</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="domain">[('state', '=', 'draft')]</field>
+            <field name="context">{'search_default_draft': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No hay contratos en borrador
+                </p>
+            </field>
+        </record>
+        
+        <!-- Acción de Ventana - Contratos por Aprobar -->
+        <record id="action_contract_pending" model="ir.actions.act_window">
+            <field name="name">Contratos Pendientes de Aprobación</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="domain">[('state', '=', 'confirmed')]</field>
+            <field name="context">{'search_default_confirmed': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No hay contratos pendientes de aprobación
+                </p>
+            </field>
+        </record>
+        
+        <!-- Menú Principal -->
+        <menuitem id="menu_contract_root" name="Contratos" sequence="30"/>
+        
+        <!-- Menú de Lista Principal -->
+        <menuitem id="menu_contract_main" name="Contratos de Servicios" 
+                  parent="menu_contract_root" sequence="10" action="action_contract"/>
+        
+        <!-- Menú de Estados -->
+        <menuitem id="menu_contract_states" name="Estados" 
+                  parent="menu_contract_root" sequence="20"/>
+        
+        <menuitem id="menu_contract_draft" name="Borradores" 
+                  parent="menu_contract_states" sequence="10" action="action_contract_draft"/>
+        
+        <menuitem id="menu_contract_pending" name="Pendientes" 
+                  parent="menu_contract_states" sequence="20" action="action_contract_pending"/>
+        
+    </data>
+</odoo>

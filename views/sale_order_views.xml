@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Heredar Vista de Formulario de sale.order para agregar botón Generar Contrato -->
+        <record id="view_order_form_inherit_contract" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Agregar botón en el header, después del botón de confirmación -->
+                <xpath expr="//button[@name='action_confirm' and @states='sale']" position="after">
+                    <button name="action_generate_contract" type="object" 
+                            string="Generar Contrato" class="btn-primary"
+                            states="sale" 
+                            attrs="{'invisible': [('contract_count', '&gt;', 0)]}"/>
+                </xpath>
+                
+                <!-- Agregar botón alternativo en la sección de estados para otros estados -->
+                <xpath expr="//button[@name='action_confirm' and @states='draft']" position="after">
+                    <button name="action_generate_contract" type="object" 
+                            string="Generar Contrato" class="btn-primary"
+                            states="draft"
+                            attrs="{'invisible': [('contract_count', '&gt;', 0)]}"/>
+                </xpath>
+                
+                <!-- Agregar botón en la sección de botones del formulario -->
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" type="object" 
+                            name="action_view_related_contracts" 
+                            icon="fa-file-text-o" 
+                            attrs="{'invisible': [('contract_count', '=', 0)]}">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="contract_count" widget="statinfo"/>
+                            </span>
+                            <span class="o_stat_text">Contrato(s)</span>
+                        </div>
+                    </button>
+                </xpath>
+                
+                <!-- Agregar campo de conteo de contratos para el contexto -->
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="contract_count" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Heredar Vista de Lista de sale.order para agregar columna de contratos -->
+        <record id="view_order_tree_inherit_contract" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <!-- Agregar columna de contratos antes de la columna de estado -->
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="contract_count" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Heredar Vista de Kanban de sale.order para mostrar contratos relacionados -->
+        <record id="view_order_kanban_inherit_contract" model="ir.ui.view">
+            <field name="name">sale.order.kanban.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_kanban"/>
+            <field name="arch" type="xml">
+                <!-- Agregar información de contratos en el Kanban -->
+                <xpath expr="//div[hasclass('oe_kanban_bottom_right')]" position="inside">
+                    <div t-if="record.contract_count.raw_value > 0" 
+                         class="o_kanban_manage_button_section">
+                        <a class="o_kanban_manage_toggle_button" name="action_view_related_contracts" 
+                           type="object" title="Ver Contratos">
+                            <i class="fa fa-file-text-o" aria-label="Contratos"/>
+                            <span class="badge badge-secondary">
+                                <t t-esc="record.contract_count.value"/>
+                            </span>
+                        </a>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Heredar Vista de Búsqueda de sale.order para agregar filtros de contratos -->
+        <record id="view_sales_order_filter_inherit_contract" model="ir.ui.view">
+            <field name="name">sale.order.search.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+            <field name="arch" type="xml">
+                <!-- Agregar separador de filtros de contratos -->
+                <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                    <separator/>
+                    <filter string="Con Contrato" name="with_contract" 
+                            domain="[('contract_count', '&gt;', 0)]"/>
+                    <filter string="Sin Contrato" name="without_contract" 
+                            domain="[('contract_count', '=', 0)]"/>
+                    <separator/>
+                </xpath>
+                
+                <!-- Agregar agrupación por contratos -->
+                <xpath expr="//group[@name='group_by']" position="inside">
+                    <filter string="Número de Contratos" name="group_by_contract_count" 
+                            context="{'group_by': 'contract_count'}"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Crear Vista Formulario para generar contratos rápidamente desde sale.order -->
+        <record id="view_sale_order_generate_contract_form" model="ir.ui.view">
+            <field name="name">sale.order.generate.contract.form</field>
+            <field name="model">sale.order</field>
+            <field name="arch" type="xml">
+                <form string="Generar Contrato desde Orden de Venta">
+                    <sheet>
+                        <div class="alert alert-info text-center o_form_banner" role="alert">
+                            <h3>Generar Contrato de Servicios Profesionales</h3>
+                            <p>Complete la información para crear un contrato basado en esta orden de venta</p>
+                        </div>
+                        
+                        <group>
+                            <group name="contract_basic_info">
+                                <field name="contract_number" readonly="1" 
+                                       placeholder="Se generará automáticamente"/>
+                                <field name="contract_name" required="1" 
+                                       placeholder="Nombre/Descripción del contrato"/>
+                                <field name="service_type" required="1"/>
+                                <field name="delivery_date" required="1"/>
+                            </group>
+                            <group name="contract_service_info">
+                                <field name="service_title" required="1" 
+                                       placeholder="Título del servicio"/>
+                                <field name="service_description" widget="html" 
+                                       placeholder="Descripción detallada del servicio"/>
+                                <field name="pages_expected"/>
+                                <field name="max_plagiarism_percentage" widget="percentage"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="contract_terms">
+                                <field name="first_payment" widget="monetary"/>
+                                <field name="second_payment" widget="monetary"/>
+                                <field name="payment_term_1" placeholder="Ej: A la firma del contrato"/>
+                                <field name="payment_term_2" placeholder="Ej: Previo a la entrega final"/>
+                            </group>
+                            <group name="contract_timeline">
+                                <field name="start_date"/>
+                                <field name="correction_period_days"/>
+                                <field name="capacity_hours"/>
+                                <field name="weekly_checkups"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Términos y Condiciones" name="terms">
+                                <field name="service_inclusions" widget="html" 
+                                       placeholder="Incluye capacitación, correcciones, etc."/>
+                                <field name="client_obligations" widget="html" 
+                                       placeholder="Obligaciones del cliente"/>
+                                <field name="provider_obligations" widget="html" 
+                                       placeholder="Obligaciones del proveedor"/>
+                            </page>
+                            
+                            <page string="Información de Pago" name="payment">
+                                <group>
+                                    <field name="payment_method" placeholder="Efectivo, tarjeta, transferencia bancaria"/>
+                                    <field name="bank_accounts" widget="html" 
+                                           placeholder="Información de cuentas bancarias"/>
+                                    <field name="payment_confirmation_email"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Generar Contrato" name="action_create_contract_from_form" 
+                                type="object" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Acción para generar contrato desde el wizard -->
+        <record id="action_generate_contract_wizard" model="ir.actions.act_window">
+            <field name="name">Generar Contrato</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_sale_order_generate_contract_form"/>
+        </record>
+        
+    </data>
+</odoo>

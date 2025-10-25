@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo data for contract module -->
+    
+    <!-- Demo Partners for Company and Client -->
+    <record id="res_partner_company_demo" model="res.partner">
+        <field name="name">Centro de Ayuda Académica Profesional</field>
+        <field name="is_company">True</field>
+        <field name="vat">1793202299001</field>
+        <field name="street">Av. Principal 123</field>
+        <field name="city">Quito</field>
+        <field name="country_id" ref="base.ec"/>
+    </record>
+
+    <record id="res_partner_client_demo" model="res.partner">
+        <field name="name">CHAVEZ LLANOS ANSHELA BRIGITTE</field>
+        <field name="vat">2350326282</field>
+        <field name="street">Calle Secundaria 456</field>
+        <field name="city">Quito</field>
+        <field name="country_id" ref="base.ec"/>
+    </record>
+
+    <!-- Demo Contract -->
+    <record id="contract_demo_1" model="contract.contract">
+        <field name="name">N20251026000001</field>
+        <field name="company_partner_id" ref="res_partner_company_demo"/>
+        <field name="company_rep_name">FREDDY IVAN MURILLO BUSTAMANTE</field>
+        <field name="company_id_card">1712344595</field>
+        <field name="company_ruc">1793202299001</field>
+        <field name="company_sri">1116241453</field>
+        <field name="company_position">Gerente General</field>
+        
+        <field name="client_partner_id" ref="res_partner_client_demo"/>
+        <field name="client_name">CHAVEZ LLANOS ANSHELA BRIGITTE</field>
+        <field name="client_id_card">2350326282</field>
+        
+        <field name="service_area">SALUD PUBLICA</field>
+        <field name="service_object">La atención primaria como factor clave en la salud materno-infantil</field>
+        <field name="service_details">ASESORIA EN EL DESARROLLO DE UN ARTICULO CON UNA EXTENCIÓN DE 15 A 20 PAGINAS CON NORMAS APA 7 EDICION Y DE ACUERDO AL MANUAL DE LA UNIVERSIDAD O LA REVISTA, TRABAJO CON MENOS DEL 8 % DE PLAGIO, INCLUYE CAPACITACIÓN DEL MISMO, SE REALIZARÁ EL PROCESO DE LA PUBLICACIÓN MÁS NO EL PAGO QUE SE DEBE REALIZAR PARA PUBLICARLO</field>
+        <field name="specifications">Las correcciones hasta la aprobación del tutor con un máximo de 1 mes; 4 horas de capacitación total; Chequeo de contenido de 5 páginas máximo por capítulo; Incluye chequeo de 10 diapositivas; Capacitación previo chequeo y aprobación; Formato Microsoft WORD versión 2010; SE TRABAJARÁ CON BIBLIOGRAFIA ACTUALIZADA DE LOS ULTIMOS 5 AÑOS</field>
+        
+        <field name="total_amount">275.00</field>
+        <field name="currency_id" ref="base.USD"/>
+        
+        <field name="contract_date">2025-10-24</field>
+        <field name="start_date">2025-10-24</field>
+        <field name="end_date">2025-11-03</field>
+        <field name="corrections_period">60</field>
+        
+        <field name="state">confirmed</field>
+    </record>
+
+    <!-- Demo Payment Schedule -->
+    <record id="contract_payment_demo_1" model="contract.payment.schedule">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="description">A LA FIRMA DEL CONTRATO</field>
+        <field name="amount">137.50</field>
+        <field name="due_date">2025-10-24</field>
+        <field name="payment_method">transfer</field>
+        <field name="state">paid</field>
+    </record>
+
+    <record id="contract_payment_demo_2" model="contract.payment.schedule">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="description">PREVIO LA ENTREGA FINAL DEL ARTICULO</field>
+        <field name="amount">137.50</field>
+        <field name="due_date">2025-11-03</field>
+        <field name="payment_method">transfer</field>
+        <field name="state">pending</field>
+    </record>
+
+    <!-- Demo Bank Accounts -->
+    <record id="contract_bank_demo_1" model="contract.bank.account">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="bank_name">BANCO PRODUBANCO</field>
+        <field name="account_number">12040658711</field>
+        <field name="account_type">savings</field>
+        <field name="account_holder_name">CENTRO DE AYUDA ACADEMICA PROFESIONAL</field>
+        <field name="account_holder_id">1793202299001</field>
+    </record>
+
+    <record id="contract_bank_demo_2" model="contract.bank.account">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="bank_name">BANCO DEL PICHINCHA</field>
+        <field name="account_number">2209241716</field>
+        <field name="account_type">savings</field>
+        <field name="account_holder_name">CENTRO DE AYUDA ACADEMICA PROFESIONAL</field>
+        <field name="account_holder_id">1793202299001</field>
+    </record>
+
+    <record id="contract_bank_demo_3" model="contract.bank.account">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="bank_name">BANCO DEL PACIFICO</field>
+        <field name="account_number">1063847717</field>
+        <field name="account_type">savings</field>
+        <field name="account_holder_name">CENTRO DE AYUDA ACADEMICA PROFESIONAL</field>
+        <field name="account_holder_id">1793202299001</field>
+    </record>
+
+    <record id="contract_bank_demo_4" model="contract.bank.account">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="bank_name">BANCO DEL AUSTRO</field>
+        <field name="account_number">0617584441</field>
+        <field name="account_type">savings</field>
+        <field name="account_holder_name">CENTRO DE AYUDA ACADEMICA PROFESIONAL</field>
+        <field name="account_holder_id">1793202299001</field>
+    </record>
+
+    <record id="contract_bank_demo_5" model="contract.bank.account">
+        <field name="contract_id" ref="contract_demo_1"/>
+        <field name="bank_name">BANCO DE GUAYAQUIL</field>
+        <field name="account_number">33530981</field>
+        <field name="account_type">savings</field>
+        <field name="account_holder_name">CENTRO DE AYUDA ACADEMICA PROFESIONAL</field>
+        <field name="account_holder_id">1793202299001</field>
+    </record>
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Cron job para procesamiento automático de contratos -->
+        <record id="ir_cron_contract_automation" model="ir.cron">
+            <field name="name">Automatización de Contratos: Procesar contratos recurrentes</field>
+            <field name="model_id" ref="model_sale_contract_automation"/>
+            <field name="state">code</model>
+            <field name="code">model._process_contract_automation()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+        <!-- Cron job para generación de facturas -->
+        <record id="ir_cron_contract_invoice_generation" model="ir.cron">
+            <field name="name">Automatización de Contratos: Generar facturas</field>
+            <field name="model_id" ref="model_contract_invoice"/>
+            <field name="state">code</field>
+            <field name="code">model._generate_scheduled_invoices()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+        <!-- Cron job para notificaciones de renovación -->
+        <record id="ir_cron_contract_renewal_notice" model="ir.cron">
+            <field name="name">Automatización de Contratos: Notificar renovaciones</field>
+            <field name="model_id" ref="model_contract_renewal"/>
+            <field name="state">code</field>
+            <field name="code">model._send_renewal_notifications()</field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+        <!-- Cron job para limpieza de registros antiguos -->
+        <record id="ir_cron_contract_cleanup" model="ir.cron">
+            <field name="name">Automatización de Contratos: Limpiar registros antiguos</field>
+            <field name="model_id" ref="model_contract_report"/>
+            <field name="state">code</field>
+            <field name="code">model._cleanup_old_records()</field>
+            <field name="interval_number">30</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall">False</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+    </data>
+</odoo>
